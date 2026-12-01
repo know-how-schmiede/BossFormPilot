@@ -232,16 +232,16 @@ def create_bosses(selection, parameters, link_positions):
         except Exception as error:
             raise ValueError(f'Position {index}: {error}') from error
 
-    through_all = parameters.bore_mode == 'through_all'
-    if through_all:
+    cut_joined = parameters.bore_mode == 'through_all' or parameters.cuts_into_target
+    if cut_joined:
         # Den endgültig verbundenen Körper schneiden. Ein späterer Join darf
         # keine zuvor getrennt geschnittenen Bohrungen wieder auffüllen.
         target = _join_bases(component, target, bases)
 
     for index, bore, direction, body, step in bores:
         try:
-            participant = target if through_all else body
-            volume_before = participant.volume if through_all else None
+            participant = target if cut_joined else body
+            volume_before = participant.volume if cut_joined else None
             cut = _extrude(
                 component, bore, operations.CutFeatureOperation,
                 direction,
@@ -249,15 +249,15 @@ def create_bosses(selection, parameters, link_positions):
                 step.depth_mm,
                 participants=[participant]
             )
-            if through_all:
+            if cut_joined:
                 if cut.bodies.count != 1:
-                    raise ValueError('Die Durchgangsbohrung hat keinen einzelnen Ergebniskörper erzeugt.')
+                    raise ValueError('Der Bohrungsschnitt hat keinen einzelnen Ergebniskörper erzeugt.')
                 target = cut.bodies.item(0)
                 volume_after = target.volume
                 if not 0 < volume_after < volume_before:
                     detail = cut.errorOrWarningMessage
                     raise ValueError(
-                        'Die Durchgangsbohrung hat kein Material aus dem verbundenen Körper entfernt. '
+                        f'Der Bohrungsschnitt ({step.label}) hat kein Material aus dem verbundenen Körper entfernt. '
                         f'Volumen vorher: {volume_before * 1000:.12g} mm³; '
                         f'nachher: {volume_after * 1000:.12g} mm³. '
                         f'Fusion-Hinweis: {detail or "Kein zusätzlicher Hinweis."}'
@@ -265,6 +265,6 @@ def create_bosses(selection, parameters, link_positions):
         except Exception as error:
             raise ValueError(f'Position {index}: {error}') from error
 
-    if target is not None and not through_all:
+    if target is not None and not cut_joined:
         _join_bases(component, target, bases)
     return len(bases)

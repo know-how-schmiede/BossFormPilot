@@ -91,6 +91,34 @@ class ModelTests(unittest.TestCase):
         self.assertEqual(restored, p)
         self.assertEqual(restored.bore_steps, p.bore_steps)
 
+    def test_target_allows_bore_at_or_beyond_boss_height(self):
+        for mode in ('blind', 'insert'):
+            for shape in model.SHAPES:
+                for depth in (8, 10):
+                    with self.subTest(mode=mode, shape=shape, depth=depth):
+                        p = model.BossParameters(shape=shape, bore_mode=mode, depth_mm=depth)
+                        p.validate(has_target=True)
+                        self.assertEqual(p.target_depth_mm, depth - 8)
+                        self.assertEqual(p.cuts_into_target, depth > 8)
+                        self.assertEqual(p.bore_steps[-1].depth_mm, depth)
+
+    def test_deep_bore_still_requires_target(self):
+        for mode in ('blind', 'insert'):
+            for depth in (8, 10):
+                with self.subTest(mode=mode, depth=depth), self.assertRaisesRegex(ValueError, 'Zielkörper'):
+                    model.BossParameters(bore_mode=mode, depth_mm=depth).validate()
+
+    def test_target_does_not_allow_invalid_depth(self):
+        for mode in ('blind', 'insert'):
+            for depth in (0, -1, float('nan'), float('inf')):
+                with self.subTest(mode=mode, depth=depth), self.assertRaises(ValueError):
+                    model.BossParameters(bore_mode=mode, depth_mm=depth).validate(has_target=True)
+
+    def test_insert_seat_stays_inside_boss_even_with_deep_screw_bore(self):
+        for depth in (8, 9, 10):
+            with self.subTest(seat_depth=depth), self.assertRaisesRegex(ValueError, 'Einschmelztiefe'):
+                model.BossParameters(bore_mode='insert', depth_mm=10, insert_depth_mm=depth).validate(has_target=True)
+
     def test_through_all_requires_target(self):
         p = model.BossParameters(bore_mode='through_all')
         with self.assertRaises(ValueError):

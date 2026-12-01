@@ -36,6 +36,8 @@ Lege zu Projektbeginn folgende Ordner im Stammverzeichnis des Git-Repositorys an
 
 ## Timeline und Commit-Titel
 
+Die neuesten Einträge stehen in `docu/timeline.md` immer direkt unter dem Dateikopf. Neue Einträge oben einfügen; bei gleichem Datum steht der zuletzt entstandene Eintrag zuerst. Vorhandene historische Inhalte und Versionsangaben erhalten.
+
 - Dokumentiere Änderungen fortlaufend in `docu/timeline.md`, einschließlich Änderungen innerhalb eines Meilensteins und Änderungen an der Dokumentation.
 - Halte pro geplantem Commit Datum, bestätigte Version oder ausstehende Versionsfreigabe, Roadmap-Meilenstein, Änderungen, ausgeführte Checks und offene Tests fest.
 - Gib für jeden GitHub-Commit einen kurzen, aussagekräftigen Titel an, der die tatsächliche Änderung beschreibt, beispielsweise `Vorschau bei ungültigen Maßen entfernen`. Trage den vorgesehenen Titel in der Timeline ein und verwende ihn bei der beauftragten Commit-Erstellung.

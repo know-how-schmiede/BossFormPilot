@@ -2,7 +2,7 @@
 
 ![BossFormPilot – Schraubdome und Abstandshalter](images/bossformpilot-banner.png)
 
-Projektversion: `0.2.1`
+Projektversion: `0.2.2`
 
 BossFormPilot ist ein Python-Add-in für Autodesk Fusion der Know-How-Schmiede. Es erstellt zylindrische und konische Schraubdome sowie Abstandshalter an ausgewählten Skizzenpositionen. Die Grundgeometrie mit mehreren Bohrungsarten ist implementiert und zur Fusion-Abnahme vorbereitet. Live-Vorschau, Fußübergänge und Vorlagenbibliothek folgen in den nächsten Meilensteinen.
 
@@ -12,7 +12,7 @@ René hat die M1-Basis für den nächsten Schritt freigegeben: Icon, Menüplatzi
 
 M2 enthält Einzel- und Mehrfachpositionen, zylindrische und konische Aufsätze, Sackloch, Durchgang durch den Aufsatz, Durchgang einschließlich Zielkörper und Einschmelzsitz. Ohne Zielkörper entstehen eigene Körper; mit Zielkörper werden sie verbunden. Einheiten, Maße und Auswahl werden geprüft; Geometrie entsteht erst mit **Erstellen**. Bei Fehlern fordert der Befehl den Abbruch seiner gesamten Fusion-Transaktion an. Das tatsächliche Geometrie-, Rückgängig- und Fehlerverhalten ist noch nicht in Fusion abgenommen.
 
-56 automatisierte Python-Tests sind bestanden. René bestätigt Einzel-/Mehrpunkterstellung, Aufsätze an beiden Endpunkten einer gewählten Linie, konische Aufsätze und die Tiefenprüfung; M2-02 ist bestanden. Auch der zuvor fehlgeschlagene Grundkörper-Durchgang funktioniert laut René im getesteten Stand `0.2.0`. Er schneidet nach dem Verbinden parametrisch bis zur fernen Körperseite. Die vollständige Rücknahme des vorherigen Fehlerfalls ist ebenfalls bestätigt. Die Dialogfreigabe ohne Zielkörper und die übrigen M2-Prüfungen bleiben offen. Version **0.2.1** mit erweitertem Einschmelzsitz wurde nach ausdrücklicher Freigabe am 2026-12-01 nach Fusion kopiert; alle 31 Dateien sind per SHA-256 geprüft. Der Fusion-Nachtest der neuen Sitzgeometrie und der Titelanzeige **BossFormPilot – Version 0.2.1** steht aus.
+64 automatisierte Python-Tests sind bestanden. Einzel-/Mehrpunkterstellung, konische Aufsätze, Referenz-Sackloch und korrigierter Grundkörper-Durchgang sind bestätigt. René bestätigt jetzt auch den Einschmelzsitz mit tieferem Schraubenfreiraum im installierten Stand `0.2.1`. Projektversion **0.2.2** erlaubt mit Zielkörper bei Sackloch und Einschmelzsitz eine Bohrungstiefe über die Aufsatzhöhe hinaus; der Dialog warnt dabei vor dem Schnitt in den Zielkörper und einer möglichen Durchbohrung. Diese neue Version ist noch nicht kopiert oder in Fusion abgenommen. Weitere M2-Prüfungen bleiben offen.
 
 Der Grundkörper-Durchgang ist nach der letzten Korrektur von René auch für **konische Aufsätze** bestätigt.
 
@@ -29,9 +29,9 @@ BossFormPilot ist unter **Volumenkörper → Erstellen** am türkisfarbenen Aufs
 5. Wähle unter **Skizzenbezug** ausdrücklich zwischen verknüpften und festen Positionen. Verknüpfte Mittelpunkte sollen den Quellpunkten folgen; feste Positionen werden einmalig übernommen. Verschieben und Löschen der Quellpunkte sind Teil der Fusion-Abnahme.
 6. **Erstellen** erzeugt die Features; **Abbrechen** verwirft den Dialog ohne Geometrie. Der zweite Reiter ist bis M4 ein Hinweis auf die spätere Vorlagenverwaltung. Eine Live-Vorschau sowie Fase und Verrundung folgen in M3.
 
-Bei **Sitz für Einschmelzgewindeeinsatz** bleiben Bohrungsdurchmesser und Bohrungstiefe für die Schraube erhalten. Zusätzlich erscheinen **Einschmelzdurchmesser** und **Einschmelztiefe**. Der größere Sitz ist kürzer als die kleinere Schraubenbohrung darunter. Beide Tiefen werden ab der Aufsatzoberseite gemessen; die Bohrung endet innerhalb des Aufsatzes.
+Bei **Sitz für Einschmelzgewindeeinsatz** bleiben Bohrungsdurchmesser und Bohrungstiefe für die Schraube erhalten. Zusätzlich erscheinen **Einschmelzdurchmesser** und **Einschmelztiefe**. Der größere Sitz ist kürzer als die kleinere Schraubenbohrung darunter. Beide Tiefen werden ab der Aufsatzoberseite gemessen. Ohne Zielkörper endet die Bohrung innerhalb des Aufsatzes; mit Ziel darf sie tiefer reichen. Die Warnung im Dialog zeigt die Eindringtiefe unterhalb der Aufsatzbasis und sperrt Erstellen nicht. Auch Sackloch unterstützt diese tiefere Bohrung mit Zielkörper.
 
-Beispielwerte: Aufsatzhöhe 8 mm, Sitz Ø 5 mm und 4 mm tief, Schraubenbohrung Ø 3,2 mm und insgesamt 6 mm tief. Das ergibt 2 mm Schraubenfreiraum unter dem Sitz und 2 mm Boden. Die Maße an den tatsächlichen Einsatz anpassen. Alle vier Maße sind für die spätere Vorlagenfunktion in M4 als eigene Parameter vorgesehen. Diese Erweiterung wurde in `0.2.1` nach Freigabe nach Fusion kopiert; die Dateiübernahme ist geprüft, der Fusion-Nachtest steht aus.
+Beispielwerte: Aufsatzhöhe 8 mm, Sitz Ø 5 mm und 4 mm tief, Schraubenbohrung Ø 3,2 mm und insgesamt 6 mm tief ergibt 2 mm Freiraum unter dem Sitz und 2 mm Boden. Mit Zielkörper und 10 mm Gesamtbohrungstiefe reicht die kleinere Bohrung stattdessen 2 mm in den Zielkörper. Der größere Sitz bleibt im Aufsatz. Der Schnitt kann bei dünnem Zielkörper durch diesen hindurchreichen; die Bohrungstiefe wird nicht automatisch auf dessen Dicke begrenzt. Werte an den Einsatz anpassen. Alle vier Maße sind für Vorlagen in M4 vorgesehen. Der bisherige Sitz in `0.2.1` ist von René bestätigt; die zusätzliche Tiefenfreigabe in `0.2.2` benötigt eine neue Kopierfreigabe und einen Fusion-Nachtest.
 
 Die [Bedienung in Bildern](docu/SCREENSHOTS.md) zeigt den vollständigen Ablauf mit Dialog, Positions- und Zielkörperauswahl, Bohrungsart und einem konischen Beispiel mit 30° Flankenwinkel.
 

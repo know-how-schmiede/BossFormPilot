@@ -247,6 +247,45 @@ class CommandLifecycleTests(unittest.TestCase):
                 self.assertEqual(fields['insert_diameter'].value, 0.5)
                 self.assertEqual(fields['insert_depth'].value, 0.4)
 
+    def test_deep_bore_with_target_shows_warning_without_blocking_creation(self):
+        engine, fusion = self.validation_engine()
+        with patch.dict(sys.modules, {'_bossformpilot_test.geometry': engine, 'adsk.fusion': fusion}), patch.object(
+            sys.modules['adsk'], 'fusion', fusion, create=True
+        ):
+            for mode in (0, 3):
+                for shape in (0, 1):
+                    with self.subTest(mode=mode, shape=shape):
+                        inputs, fields = self.request_inputs()
+                        fields['bore_mode'].selectedItem.index = mode
+                        fields['shape'].selectedItem.index = shape
+                        fields['depth'].value = 1.0
+                        fields['target_body'].selectionCount = 1
+                        fields['target_body'].selection = lambda _: SimpleNamespace(entity='target')
+                        fields['status'] = SimpleNamespace(formattedText='')
+                        args = SimpleNamespace(inputs=inputs, areInputsValid=False)
+                        self.entry.command_validate_input(args)
+                        self.assertTrue(args.areInputsValid)
+                        self.assertIn('Warnung:', fields['status'].formattedText)
+                        self.assertIn('2,000 mm', fields['status'].formattedText)
+                        self.assertIn('durchbohren', fields['status'].formattedText)
+
+    def test_deep_bore_without_target_is_blocked_and_shallow_has_no_warning(self):
+        engine, fusion = self.validation_engine()
+        with patch.dict(sys.modules, {'_bossformpilot_test.geometry': engine, 'adsk.fusion': fusion}), patch.object(
+            sys.modules['adsk'], 'fusion', fusion, create=True
+        ):
+            for depth in (0.6, 1.0):
+                inputs, fields = self.request_inputs()
+                fields['bore_mode'].selectedItem.index = 3
+                fields['depth'].value = depth
+                fields['status'] = SimpleNamespace(formattedText='')
+                args = SimpleNamespace(inputs=inputs, areInputsValid=False)
+                self.entry.command_validate_input(args)
+                self.assertEqual(args.areInputsValid, depth < 0.8)
+                self.assertNotIn('Warnung:', fields['status'].formattedText)
+                if depth >= 0.8:
+                    self.assertIn('Zielkörper', fields['status'].formattedText)
+
     def test_cut_into_base_is_rejected_without_target_before_geometry(self):
         inputs, fields = self.request_inputs()
         fields['bore_mode'].selectedItem.index = 2

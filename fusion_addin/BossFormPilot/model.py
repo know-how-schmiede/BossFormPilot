@@ -52,6 +52,16 @@ class BossParameters:
         return self.height_mm if self.bore_mode == 'through_boss' else self.depth_mm
 
     @property
+    def target_depth_mm(self):
+        if self.bore_mode not in ('blind', 'insert'):
+            return 0.0
+        return max(0.0, self.depth_mm - self.height_mm)
+
+    @property
+    def cuts_into_target(self):
+        return self.target_depth_mm > 0
+
+    @property
     def bore_steps(self):
         """Alle Tiefen ab Aufsatzoberseite; Sitz und Schraubenfreiraum getrennt."""
         if self.bore_mode == 'insert':
@@ -79,8 +89,13 @@ class BossParameters:
         if self.bore_diameter_mm >= self.top_diameter_mm:
             raise ValueError('Die Bohrung muss kleiner als der obere Außendurchmesser sein.')
         if self.bore_mode in ('blind', 'insert'):
-            if not math.isfinite(self.depth_mm) or not 0 < self.depth_mm < self.height_mm:
-                raise ValueError('Die Bohrungstiefe muss größer als null und kleiner als die Aufsatzhöhe sein.')
+            if not math.isfinite(self.depth_mm) or self.depth_mm <= 0:
+                raise ValueError('Die Bohrungstiefe muss eine endliche Zahl größer als null sein.')
+            if not has_target and self.depth_mm >= self.height_mm:
+                raise ValueError(
+                    'Ohne Zielkörper muss die Bohrungstiefe kleiner als die Aufsatzhöhe sein. '
+                    'Wähle einen Zielkörper für eine tiefere Bohrung.'
+                )
         if self.bore_mode == 'insert':
             if not math.isfinite(self.insert_diameter_mm) or not (
                 self.bore_diameter_mm < self.insert_diameter_mm < self.top_diameter_mm
@@ -89,9 +104,11 @@ class BossParameters:
                     'Der Einschmelzdurchmesser muss größer als der Bohrungsdurchmesser '
                     'und kleiner als der obere Außendurchmesser sein.'
                 )
-            if not math.isfinite(self.insert_depth_mm) or not 0 < self.insert_depth_mm < self.depth_mm:
+            if not math.isfinite(self.insert_depth_mm) or not 0 < self.insert_depth_mm < min(
+                self.depth_mm, self.height_mm
+            ):
                 raise ValueError(
-                    'Die Einschmelztiefe muss größer als null und kleiner als die Bohrungstiefe sein. '
+                    'Die Einschmelztiefe muss größer als null und kleiner als Bohrungstiefe und Aufsatzhöhe sein. '
                     'Beide Tiefen werden ab der Aufsatzoberseite gemessen.'
                 )
         if self.bore_mode == 'through_all' and not has_target:

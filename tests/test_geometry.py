@@ -294,7 +294,8 @@ class GeometryTests(unittest.TestCase):
                 extrudes.add.assert_not_called()
 
     def run_line_through_all(self, shape='cylinder', reverse=False, linked=True,
-                             volumes=(21, 20), split_at=None, duplicate=False):
+                             volumes=(21, 20), split_at=None, duplicate=False,
+                             mode='through_all', depth_mm=6):
         first, second = self.point(0, 0), self.point(2, 0)
         line = NS(kind='line', nativeObject=None, startSketchPoint=first, endSketchPoint=second)
         target = self.body()
@@ -336,7 +337,7 @@ class GeometryTests(unittest.TestCase):
             events.append(('profile', args[1]))
             return NS()
 
-        params = self.model.BossParameters(shape=shape, bore_mode='through_all', reverse=reverse)
+        params = self.model.BossParameters(shape=shape, bore_mode=mode, reverse=reverse, depth_mm=depth_mm)
         with patch.object(self.engine, '_reference_plane', return_value='base-plane'), patch.object(
             self.engine, '_circle_sketch', side_effect=circle
         ) as profiles, patch.object(self.engine, '_direction', return_value=-1 if reverse else 1), patch.object(
@@ -371,6 +372,28 @@ class GeometryTests(unittest.TestCase):
         case = self.run_line_through_all(duplicate=True)
         self.assertEqual(case.count, 2)
         self.assertEqual(len([event for event in case.events if event[0] == 'cut']), 2)
+
+    def test_deep_blind_and_insert_bores_cut_current_joined_body_to_exact_depth(self):
+        for mode in ('blind', 'insert'):
+            for shape in self.model.SHAPES:
+                for reverse in (False, True):
+                    with self.subTest(mode=mode, shape=shape, reverse=reverse):
+                        case = self.run_line_through_all(shape=shape, reverse=reverse, mode=mode,
+                                                         depth_mm=10, volumes=(21, 20, 19, 18))
+                        events = [event[0] for event in case.events]
+                        self.assertLess(max(i for i, event in enumerate(events) if event == 'join'), events.index('cut'))
+                        expected_depths = [4, 10, 4, 10] if mode == 'insert' else [10, 10]
+                        self.assertEqual([args[5] for args, _ in case.calls[2:]], expected_depths)
+                        for index, (args, kwargs) in enumerate(case.calls[2:]):
+                            expected = case.joined[-1] if index == 0 else case.results[index - 1]
+                            self.assertIs(kwargs['participants'][0], expected)
+                            self.assertEqual(len(kwargs['participants']), 1)
+                            self.assertEqual(args[3], -1 if reverse else 1)
+                        self.assertEqual(events.count('join'), 2)
+
+    def test_deep_bore_without_material_removal_reports_position(self):
+        with self.assertRaisesRegex(ValueError, 'Position 1:.*kein Material'):
+            self.run_line_through_all(mode='insert', depth_mm=10, volumes=(22, 20, 19, 18))
 
     def test_through_all_without_material_removal_fails_at_first_position(self):
         with self.assertRaisesRegex(ValueError, 'Position 1:.*kein Material.*vorher: 22000 mm³; nachher: 22000 mm³'):

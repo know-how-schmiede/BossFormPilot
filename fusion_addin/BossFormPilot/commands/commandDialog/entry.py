@@ -137,7 +137,7 @@ def command_created(args: adsk.core.CommandCreatedEventArgs):
     create_inputs.addTextBoxCommandInput('base_diameter', '', 'Fußdurchmesser: 10 mm', 1, True)
     create_inputs.addTextBoxCommandInput(
         'status', '', 'Skizzenpositionen wählen und Skizzenbezug festlegen. Vorschau und Fußübergänge folgen in M3.',
-        3, True
+        5, True
     )
 
     library_tab = inputs.addTabCommandInput('library_tab', 'Vorlagen verwalten')
@@ -211,6 +211,12 @@ def _update_status(command_inputs):
         ) + (
             'Mit Quellskizze verknüpft.' if linked else 'Positionen werden fest übernommen.'
         )
+        if parameters.cuts_into_target:
+            depth = f'{parameters.target_depth_mm:.3f}'.replace('.', ',')
+            text += (
+                f' Warnung: Die Bohrung reicht {depth} mm über die Aufsatzbasis in den Zielkörper '
+                'und kann ihn durchbohren.'
+            )
         valid = True
     except Exception as error:
         text = str(error)

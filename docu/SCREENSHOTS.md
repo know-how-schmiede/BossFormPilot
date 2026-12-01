@@ -1,10 +1,10 @@
 # BossFormPilot – Bedienung in Bildern
 
-Projektversion: `0.2.1`
+Projektversion: `0.2.2`
 
 Die Aufnahmen zeigen BossFormPilot `0.2.0` in Autodesk Fusion am 2026-12-01. Voraussetzung sind ein parametrisches Design mit aktivierter Historie, eine sichtbare planare Skizze und die passende aktive Komponente. Die Übernahme des aktuellen Plugin-Stands erfolgt nach der in der [README](../README.md#lokale-kopie-nach-fusion) beschriebenen Kopierfreigabe.
 
-Die Projektversion ist inzwischen auf Nutzervorgabe `0.2.1` und nach ausdrücklicher Freigabe nach Fusion kopiert; alle 31 Dateien sind per SHA-256 geprüft. Die Bilder bleiben unveränderte Nachweise des damaligen Stands `0.2.0`; der Fusion-Nachtest der neuen Sitzgeometrie in `0.2.1` steht aus.
+Die Projektversion ist inzwischen auf Nutzervorgabe `0.2.2`; installiert ist weiterhin `0.2.1`. Dessen Einschmelzsitz ist von René bestätigt. `0.2.2` mit tieferer Bohrung in den Zielkörper ist noch nicht kopiert oder abgenommen. Die Bilder bleiben unveränderte Nachweise des damaligen Stands `0.2.0`.
 
 ## 1. BossFormPilot aufrufen
 
@@ -35,7 +35,7 @@ Teststand: Die Erstellung ohne Zielkörper ist nach einer gemeldeten Dialogsperr
 | Durchgang durch Aufsatz und Grundkörper | Bohrung auch durch den gewählten Zielkörper; ein Zielkörper ist erforderlich. |
 | Sitz für Einschmelzgewindeeinsatz | Größerer, kürzerer Sitz mit zusätzlichem Einschmelzdurchmesser und eigener Einschmelztiefe; darunter eine kleinere, tiefere Schraubenbohrung. Beide Tiefen ab Aufsatzoberseite. |
 
-Im aktuellen Stand `0.2.1` sind die beiden Einschmelzmaße zusätzliche Felder, die nur bei diesem Modus erscheinen. Die Bohrungstiefe bleibt die Gesamttiefe für die Schraube. Bei 8 mm Höhe, Sitz Ø 5 × 4 mm und Bohrung Ø 3,2 × 6 mm bleiben 2 mm Schraubenfreiraum unter dem Sitz und 2 mm Boden. Werte passend zum Einsatz wählen. Die älteren Screenshots zeigen diese neuen Felder noch nicht; die Erweiterung ist inzwischen nach Freigabe kopiert, der Fusion-Nachtest steht aus. Das Speichern und Laden aller vier Maße ist für M4 vorgesehen.
+Die beiden Einschmelzmaße sind zusätzliche Felder, die nur bei diesem Modus erscheinen. Die Bohrungstiefe bleibt die Gesamttiefe für die Schraube. Bei 8 mm Höhe, Sitz Ø 5 × 4 mm und Bohrung Ø 3,2 × 6 mm bleiben 2 mm Schraubenfreiraum unter dem Sitz und 2 mm Boden; dieser Stand ist unter `0.2.1` bestätigt. Ab Projektversion `0.2.2` darf die Bohrung mit Zielkörper auch tiefer reichen: 10 mm Gesamtbohrungstiefe bei 8 mm Höhe ergibt 2 mm Eindringtiefe unter der Aufsatzbasis. Der Dialog warnt vor dem Schnitt in den Zielkörper und einer möglichen Durchbohrung. Ohne Ziel bleibt die Bohrungstiefe kleiner als die Aufsatzhöhe; die Einschmelztiefe bleibt stets im Aufsatz. Die älteren Screenshots zeigen diese neuen Felder und die Warnung noch nicht. Kopie und Fusion-Nachtest der Tiefenfreigabe stehen aus. Das Speichern und Laden aller vier Maße folgt in M4.
 
 Das Beispiel zeigt zwei eindeutige Positionen, eine gewählte Platte und **Durchgang durch Aufsatz und Grundkörper**. Höhe: 6 mm, Außendurchmesser: 10 mm, Bohrungsdurchmesser: 3,2 mm.
 
