@@ -9,7 +9,7 @@ Diese allgemeine Anleitung stammt aus dem Baukasten Fusion Add-in Foundry. In di
 - Verwende das in Autodesk Fusion erzeugte Python-Grundgerüst als Einstieg in das jeweilige Add-in. Das Verzeichnis `fusion_addin/<Name>/` enthält die Add-in-Dateien einschließlich Python-Einstiegsdatei und gleichnamigem Manifest.
 - Beachte die folgenden Vorgaben zu Repo-Struktur, Versionierung und Änderungsdokumentation in jedem Add-in-Repository.
 - Im Add-in-Repo hält `docu/CODEX_Arbeitsanleitung.md` die allgemeinen Arbeitsregeln fest; eine projektspezifische Arbeitsanleitung ergänzt sie. `docu/ROADMAP.md` beschreibt Meilensteine. `docu/timeline.md` dokumentiert Änderungen und Teststände.
-- Der Nutzer kopiert den Add-in-Ordner zur Prüfung manuell aus dem Repo in seine Fusion-Installation. Arbeite im Repo. Plane pro geprüftem Schritt einen eigenen Commit ein.
+- Arbeite im Repo. Für die Übernahme in die Fusion-Installation verwende das Kopierskript unter `tools/` und beachte die verbindliche Freigabe vor jeder Kopie. Plane pro geprüftem Schritt einen eigenen Commit ein.
 - Halte Einheiten an der Grenze zwischen Dialog, Fachlogik und Fusion-API explizit fest. Verwende eine gemeinsame Stelle für die Umrechnung. Prüfe API-Methoden und Ereignisse anhand der Autodesk-Referenz und der verwendeten Fusion-Version.
 - Gib pro Schritt geänderte Dateien, ausgeführte Checks und den nächsten manuellen Fusion-Test an. Kennzeichne offen, welche Tests noch ausstehen.
 
@@ -48,8 +48,19 @@ Lege zu Projektbeginn folgende Ordner im Stammverzeichnis des Git-Repositorys an
 - Frage ausdrücklich, welches Icon verwendet werden soll. Kläre die konkrete Datei beziehungsweise das gewünschte Motiv sowie die Verwendung in Toolbar und Add-in-Übersicht. Verwende ein eigenes Motiv, ein Logo oder Template-Icons erst nach der Auswahl durch den Nutzer.
 - Bei der Prüfung der Installation lässt du den Nutzer ausdrücklich bestätigen, ob das Plugin am vereinbarten Menüort mit dem gewählten Icon erscheint. Verwende bereits bestätigte Entscheidungen und frage bei Änderungen oder Unklarheiten gezielt nach. Ein Eintrag unter „Dienstprogramme → Zusatzmodule“ allein bestätigt keine korrekte Menüplatzierung.
 - Lege die freigegebene Icon-Vorlage unter `images/` ab und liefere die daraus erzeugten, von Fusion unterstützten Größen und Formate vollständig mit dem Add-in aus. Unterscheide den Ressourcenordner für Befehlssymbole vom Icon-Verweis des Manifests. Prüfe Pfade, Dateinamen und Darstellung in Fusion; ein Standardsymbol ist kein Nachweis des gewählten Icons.
-- Zeige die aus `version.py` gelesene Version in der Dialog-Titelzeile, beispielsweise „BossFormPilot – Version 0.1.0“. Verzichte auf ein zusätzliches Versionsfeld im Dialoginhalt. Prüfe nach einer Änderung der Anzeige erneut die Titelzeile in Fusion.
+- Zeige die aus `version.py` gelesene Version in der Dialog-Titelzeile als „<Projektname> – Version <Version>“. Verzichte auf ein zusätzliches Versionsfeld im Dialoginhalt. Prüfe nach einer Änderung der Anzeige erneut die Titelzeile in Fusion.
 - Dokumentiere Menüwahl, Icon-Auswahl, Versionsdarstellung und deren Abnahme in Arbeitsanleitung, Prüfplan und Timeline. Ein bestandener Test des bisherigen Stands bleibt dokumentiert; notwendige Nachtests werden ausdrücklich ergänzt.
+
+## Fusion-Zielordner und Freigabe vor dem Kopieren
+
+- Frage bei Projektstart nach dem vollständigen Fusion-Plugin-Verzeichnis, wenn der Zielordner nicht sicher bekannt und vom Nutzer bestätigt ist. Gemeint ist der übergeordnete AddIns-Ordner, in dem der Projektordner liegt. Errate den Pfad nicht aus Standardwerten und übertrage einen Pfad nicht ungefragt auf einen anderen Rechner.
+- Halte den bestätigten Pfad in einer lokalen, von Git ausgeschlossenen Konfiguration fest. In diesem Projekt liest `tools/copy_to_fusion.cjs` ihn aus `tools/fusion.local.json` (`fusionAddinsDir`); ein explizites Pfadargument ist ebenfalls möglich. Bei fehlender oder unklarer Angabe frage erneut nach.
+- Erstelle und verwende ein Kopierskript unter `tools/`, das Quellordner, konkreten Zielordner und Version anzeigt. Eine Vorschau (`--dry-run`) darf Zielverzeichnisse und Dateien nicht verändern.
+- **Frage vor jedem tatsächlichen Kopiervorgang ausdrücklich, ob er ausgeführt werden soll.** Warte auf die konkrete Zustimmung; ein bestätigter Pfad oder eine frühere Kopierfreigabe ersetzt sie nicht. Bei Codex-Nutzung hole diese Zustimmung im Chat ein, bevor du den schreibenden Skriptlauf startest. Beantworte die zusätzliche Skriptnachfrage nur auf Grundlage dieser konkreten Zustimmung.
+- **Bevor du den Nutzer zu einem Fusion-Test aufforderst, frage zuerst, ob der aktuelle Stand in die Fusion-Installation kopiert werden soll.** Warte auf die Antwort und führe eine freigegebene Kopie vor der Testaufforderung aus. Berücksichtige eine bereits ausdrücklich erteilte Freigabe für genau diesen Lauf; eine gerade ausgeführte und geprüfte Kopie desselben unveränderten Stands muss nicht erneut freigegeben werden. Falls der Nutzer nicht kopieren möchte, halte den tatsächlich getesteten installierten Stand fest.
+- Das Skript verlangt zusätzlich ein ausdrückliches `JA` vor der ersten Änderung am Ziel. Eine leere oder ablehnende Antwort führt zum Abbruch. Es gibt keinen Schalter, der die Nachfrage überspringt.
+- Vor der Kopie das Add-in in Fusion stoppen lassen. Kopiere Code, Manifest, Version und Ressourcen in den projektspezifischen Unterordner; überschreibe passende Dateien, ohne andere Zieldateien zu löschen. Python-Caches und lokale IDE-Konfigurationen werden ausgelassen.
+- Prüfe Skript und Freigabeverhalten zuerst mit temporären Testordnern. Führe erst nach Nutzerfreigabe die echte Kopie aus und dokumentiere Ergebnis, Ziel und Version in der Timeline. Anschließend Add-in neu starten und Menüort, Icon und Versionsanzeige prüfen lassen.
 
 ## Referenz: Entwicklung des Foundry-Baukastens
 

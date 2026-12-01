@@ -33,13 +33,19 @@ class CommandLifecycleTests(unittest.TestCase):
         core = ModuleType('adsk.core')
         core.CommandCreatedEventArgs = object
         core.CommandEventArgs = object
+        core.InputChangedEventArgs = object
+        core.ValidateInputsEventArgs = object
+        core.SelectionEventArgs = object
+        core.DropDownStyles = SimpleNamespace(TextListDropDownStyle=1)
+        core.ValueInput = SimpleNamespace(createByString=lambda expression: expression)
         core.Application = SimpleNamespace(get=lambda: SimpleNamespace(
-            userInterface=self.ui, version='test-runtime'
+            userInterface=self.ui, version='test-runtime', activeProduct=object()
         ))
         adsk = ModuleType('adsk')
         adsk.core = core
         utilities = ModuleType(f'{package_name}.lib.fusionAddInUtils')
         utilities.log = Mock()
+        utilities.handle_error = Mock()
         utilities.add_handler = lambda event, callback, *, local_handlers: local_handlers.append(
             (event, callback)
         )
@@ -120,7 +126,7 @@ class CommandLifecycleTests(unittest.TestCase):
         self.assertTrue(self.controls[command_id].isPromoted)
         self.assertTrue(self.controls[command_id].isPromotedByDefault)
 
-    def test_dialog_uses_versioned_title_without_version_field_or_execution(self):
+    def test_dialog_uses_versioned_title_without_version_field_and_registers_geometry_events(self):
         self.entry.start()
         title = self.ui.commandDefinitions.addButtonDefinition.call_args.args[1]
         self.assertEqual(title, f'BossFormPilot – Version {self.entry.config.ADDIN_VERSION}')
@@ -132,14 +138,159 @@ class CommandLifecycleTests(unittest.TestCase):
             for call in tab.children.addTextBoxCommandInput.call_args_list:
                 self.assertNotEqual(call.args[0], 'version_info')
                 self.assertNotIn(self.entry.config.ADDIN_VERSION, call.args[2])
-        self.assertFalse(command.isOKButtonVisible)
+        self.assertTrue(command.isOKButtonVisible)
         self.assertFalse(command.isExecutedWhenPreEmpted)
-        self.assertEqual(command.cancelButtonText, 'Schließen')
-        # Nur der Destroy-Handler ist registriert, kein Execute-/Preview-Handler.
-        self.assertEqual(len(self.entry.local_handlers), 1)
-        self.assertIs(self.entry.local_handlers[0][1], self.entry.command_destroy)
+        self.assertEqual(command.cancelButtonText, 'Abbrechen')
+        self.assertEqual(command.okButtonText, 'Erstellen')
+        callbacks = [callback for _, callback in self.entry.local_handlers]
+        self.assertEqual(callbacks, [self.entry.command_pre_select,
+                                    self.entry.command_execute, self.entry.command_input_changed,
+                                    self.entry.command_validate_input, self.entry.command_destroy])
         self.entry.command_destroy(None)
         self.assertFalse(self.entry.local_handlers)
+
+    def test_invalid_request_aborts_transaction_with_readable_error(self):
+        args = SimpleNamespace(command=Mock(), executeFailed=False, executeFailedMessage='')
+        with patch.object(self.entry, '_read_request', side_effect=ValueError('Bohrung zu groß')):
+            self.entry.command_execute(args)
+        self.assertTrue(args.executeFailed)
+        self.assertIn('Bohrung zu groß', args.executeFailedMessage)
+
+    def test_failure_after_partial_geometry_aborts_the_whole_transaction(self):
+        args = SimpleNamespace(command=Mock(), executeFailed=False, executeFailedMessage='')
+        engine = ModuleType('_bossformpilot_test.geometry')
+        engine.create_bosses = Mock(side_effect=RuntimeError('Position 2: Verbindung fehlgeschlagen'))
+        with patch.dict(sys.modules, {'_bossformpilot_test.geometry': engine}), patch.object(
+            self.entry, '_read_request', return_value=(object(), object(), True)
+        ):
+            self.entry.command_execute(args)
+        self.assertTrue(args.executeFailed)
+        self.assertIn('Position 2', args.executeFailedMessage)
+
+    def request_inputs(self):
+        fields = {
+            'shape': SimpleNamespace(selectedItem=SimpleNamespace(index=1)),
+            'angle': SimpleNamespace(selectedItem=SimpleNamespace(index=1)),
+            'bore_mode': SimpleNamespace(selectedItem=SimpleNamespace(index=0)),
+            'position_link': SimpleNamespace(selectedItem=SimpleNamespace(index=1)),
+            'reverse': SimpleNamespace(value=False),
+            'positions': SimpleNamespace(selectionCount=1, selection=lambda _: SimpleNamespace(entity='point')),
+            'target_body': SimpleNamespace(selectionCount=0),
+        }
+        for name, value in [('height', 0.8), ('top_diameter', 1), ('bore_diameter', 0.32), ('depth', 0.6)]:
+            fields[name] = SimpleNamespace(value=value, isValidExpression=True, name=name)
+        inputs = Mock()
+        inputs.itemById.side_effect = fields.get
+        return inputs, fields
+
+    def test_request_converts_fusion_internal_units_to_mm(self):
+        inputs, _ = self.request_inputs()
+        engine = ModuleType('_bossformpilot_test.geometry')
+        engine.prepare_selection = Mock(return_value=SimpleNamespace(points=['point'], target=None))
+        fusion = ModuleType('adsk.fusion')
+        fusion.Design = SimpleNamespace(cast=lambda product: product)
+        with patch.dict(sys.modules, {'_bossformpilot_test.geometry': engine, 'adsk.fusion': fusion}), patch.object(
+            sys.modules['adsk'], 'fusion', fusion, create=True
+        ):
+            parameters, _, linked = self.entry._read_request(inputs)
+        self.assertEqual(parameters.height_mm, 8)
+        self.assertEqual(parameters.top_diameter_mm, 10)
+        self.assertEqual(parameters.bore_diameter_mm, 3.2)
+        self.assertAlmostEqual(parameters.base_diameter_mm, 19.237604307, places=7)
+        self.assertTrue(linked)
+
+    def test_hidden_depth_does_not_block_through_hole(self):
+        inputs, fields = self.request_inputs()
+        fields['bore_mode'].selectedItem.index = 1
+        fields['depth'].isValidExpression = False
+        parameters = self.entry._parameters(inputs)
+        parameters.validate()
+        self.assertEqual(parameters.cut_depth_mm, 8)
+
+    def test_cut_into_base_is_rejected_without_target_before_geometry(self):
+        inputs, fields = self.request_inputs()
+        fields['bore_mode'].selectedItem.index = 2
+        engine = ModuleType('_bossformpilot_test.geometry')
+        engine.prepare_selection = Mock()
+        fusion = ModuleType('adsk.fusion')
+        with patch.dict(sys.modules, {'_bossformpilot_test.geometry': engine, 'adsk.fusion': fusion}), patch.object(
+            sys.modules['adsk'], 'fusion', fusion, create=True
+        ):
+            with self.assertRaisesRegex(ValueError, 'Zielkörper'):
+                self.entry._read_request(inputs)
+        engine.prepare_selection.assert_not_called()
+
+    def test_native_selection_limits_do_not_require_a_target_or_override_validation(self):
+        command = Mock()
+        create_tab, library_tab = Mock(), Mock()
+        command.commandInputs.addTabCommandInput.side_effect = [create_tab, library_tab]
+        positions, target = Mock(), Mock()
+        create_tab.children.addSelectionInput.side_effect = [positions, target]
+        self.entry.command_created(SimpleNamespace(command=command))
+        positions.setSelectionLimits.assert_called_once_with(0, 0)
+        target.setSelectionLimits.assert_called_once_with(0, 0)
+
+    def validation_engine(self):
+        engine = ModuleType('_bossformpilot_test.geometry')
+        engine.prepare_selection = Mock(side_effect=lambda design, points, target: SimpleNamespace(
+            points=points, target=target
+        ))
+        fusion = ModuleType('adsk.fusion')
+        fusion.Design = SimpleNamespace(cast=lambda product: product)
+        return engine, fusion
+
+    def test_all_permitted_modes_enable_creation_without_target(self):
+        engine, fusion = self.validation_engine()
+        with patch.dict(sys.modules, {'_bossformpilot_test.geometry': engine, 'adsk.fusion': fusion}), patch.object(
+            sys.modules['adsk'], 'fusion', fusion, create=True
+        ):
+            for mode in (0, 1, 3):
+                for shape in (0, 1):
+                    for link in (1, 2):
+                        with self.subTest(mode=mode, shape=shape, link=link):
+                            inputs, fields = self.request_inputs()
+                            fields['bore_mode'].selectedItem.index = mode
+                            fields['shape'].selectedItem.index = shape
+                            fields['position_link'].selectedItem.index = link
+                            fields['status'] = SimpleNamespace(formattedText='')
+                            args = SimpleNamespace(inputs=inputs, areInputsValid=False)
+                            self.entry.command_validate_input(args)
+                            self.assertTrue(args.areInputsValid)
+                            self.assertIn('Ohne Zielkörper', fields['status'].formattedText)
+                            self.assertIsNone(engine.prepare_selection.call_args.args[2])
+
+    def test_multiple_target_bodies_are_rejected_before_geometry(self):
+        inputs, fields = self.request_inputs()
+        fields['target_body'].selectionCount = 2
+        engine, fusion = self.validation_engine()
+        with patch.dict(sys.modules, {'_bossformpilot_test.geometry': engine, 'adsk.fusion': fusion}), patch.object(
+            sys.modules['adsk'], 'fusion', fusion, create=True
+        ):
+            with self.assertRaisesRegex(ValueError, 'höchstens einen Zielkörper'):
+                self.entry._read_request(inputs)
+        engine.prepare_selection.assert_not_called()
+
+    def test_preselection_limits_target_but_not_positions(self):
+        for field, count, expected in [('target_body', 0, True), ('target_body', 1, False),
+                                       ('positions', 10, True)]:
+            with self.subTest(field=field, count=count):
+                args = SimpleNamespace(activeInput=SimpleNamespace(id=field, selectionCount=count), isSelectable=True)
+                self.entry.command_pre_select(args)
+                self.assertEqual(args.isSelectable, expected)
+
+    def test_removing_target_refreshes_valid_standalone_request(self):
+        inputs, fields = self.request_inputs()
+        fields['status'] = SimpleNamespace(formattedText='alter Status')
+        fields['base_diameter'] = SimpleNamespace(formattedText='')
+        engine, fusion = self.validation_engine()
+        with patch.dict(sys.modules, {'_bossformpilot_test.geometry': engine, 'adsk.fusion': fusion}), patch.object(
+            sys.modules['adsk'], 'fusion', fusion, create=True
+        ):
+            self.entry.command_input_changed(SimpleNamespace(input=SimpleNamespace(id='target_body'), inputs=inputs))
+            args = SimpleNamespace(inputs=inputs, areInputsValid=False)
+            self.entry.command_validate_input(args)
+        self.assertTrue(args.areInputsValid)
+        self.assertIn('Ohne Zielkörper', fields['status'].formattedText)
 
 
 if __name__ == '__main__':

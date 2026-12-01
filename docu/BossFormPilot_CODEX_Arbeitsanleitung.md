@@ -1,5 +1,7 @@
 # BossFormPilot – Projektbeschreibung und Arbeitsauftrag für Codex
 
+Projektversion: `0.2.0`
+
 ## Ziel
 
 BossFormPilot ist ein Python-Add-in für Autodesk Fusion der Know-How-Schmiede. Es erzeugt an ausgewählten Skizzenpositionen zylindrische oder konische Schraubdome und Abstandshalter. Typische Anwendungen sind Platinenhalter mit Einschmelzgewindeeinsätzen und Abstandshalter mit Durchgangsbohrung. Der Nutzer stellt Form und Maße in einem Fusion-Dialog ein, sieht eine Live-Vorschau und kann die Konfiguration als Vorlage wiederverwenden.
@@ -11,6 +13,7 @@ BossFormPilot ist ein Python-Add-in für Autodesk Fusion der Know-How-Schmiede. 
 3. Sobald René das Gerüst bereitgestellt und den Start freigegeben hat, liest Codex die vorhandenen Projektanweisungen und prüft das Gerüst, den Git-Status und den Startpunkt des Befehls. Bei abweichender Struktur gelten die tatsächlich erzeugten Dateien als Ausgangspunkt.
 4. Codex erstellt zuerst einen kurzen Umsetzungsplan mit den API-Fragen und den geplanten Funktionsprüfungen. Der vorhandene BossPilot-Prototyp dient bei Bedarf als Referenz für den Dialog und die Geometrieidee. Das frisch erzeugte Fusion-Gerüst ist die Grundlage für BossFormPilot.
 5. René behält die Kontrolle über Commits, Push und Veröffentlichung. Codex führt diese Aktionen aus, wenn René sie beauftragt.
+6. Codex fragt nach dem vollständigen Fusion-AddIns-Verzeichnis, wenn es bei Projektstart nicht sicher bekannt ist. Ein Kopiervorgang dorthin erfordert jedes Mal Renés ausdrückliche Zustimmung.
 
 ## Repo-Struktur
 
@@ -56,6 +59,15 @@ Das freigegebene Banner im README einbinden, sobald die Datei vorhanden ist. Das
 - Die Version aus `version.py` erscheint in der Dialog-Titelzeile als „BossFormPilot – Version <Version>“. Ein separates Versionsfeld im Dialoginhalt entfällt.
 - Bei Erstellung und Installationsprüfung sind Menüplatzierung und Icon ausdrücklich mit René abzustimmen beziehungsweise gegen seine bestätigte Auswahl zu prüfen. Für zukünftige Projekte gelten dieselben Abfragen gemäß der allgemeinen Arbeitsanleitung; diese projektspezifische Auswahl wird nicht als Standard für andere Projekte vorausgesetzt.
 
+## Kopieren in die Fusion-Installation
+
+- René hat seinen übergeordneten AddIns-Ordner bestätigt. Der rechnerbezogene Pfad ist lokal in `tools/fusion.local.json` unter `fusionAddinsDir` gespeichert; diese Datei ist von Git ausgeschlossen. Das Skript ergänzt den Unterordner `BossFormPilot` selbst.
+- Vorschau ohne Änderungen: `node tools/copy_to_fusion.cjs --dry-run`.
+- Vor dem echten Lauf zeigt Codex die konkrete Quelle, das Ziel und die Version an und fragt René ausdrücklich, ob kopiert werden soll. Erst nach dieser Zustimmung startet Codex `node tools/copy_to_fusion.cjs` und beantwortet die darin enthaltene Nachfrage mit `JA`. Ein früheres Okay gilt nicht automatisch für weitere Kopien.
+- Bevor Codex René zu einem Fusion-Test auffordert, fragt Codex zuerst, ob der aktuelle Stand kopiert werden soll. Nach der konkreten Freigabe wird zuerst kopiert und die Übernahme geprüft. Eine gerade freigegebene und verifizierte Kopie desselben Stands wird für die anschließende Testaufforderung berücksichtigt, ohne dieselbe Kopie erneut zu erfragen.
+- René stoppt das Add-in vor dem Kopieren und startet es danach erneut. Code und Ressourcen werden vollständig übernommen, ohne zusätzliche Zieldateien zu löschen; Python-Caches und `.vscode` bleiben bei der Kopie außen vor.
+- Zielpfad nicht erraten: Fehlt die lokale Konfiguration oder ist der Installationsordner unklar, fragt Codex nach dem vollständigen Verzeichnis. Ein bestätigter Zielpfad ist noch keine Freigabe zum Kopieren.
+
 ## Reiter „Aufsatz erstellen“
 
 ### Positionen und Zielkörper
@@ -63,7 +75,10 @@ Das freigegebene Banner im README einbinden, sobald die Datei vorhanden ist. Das
 - Einzelne Skizzenpunkte oder Skizzenlinien auswählen. Eine Linie liefert beide Endpunkte. Für vier Rechteckecken können die vier Punkte oder Seiten gewählt werden. Positionen an gemeinsamen Ecken werden einmal verarbeitet.
 - Für die erste Ausbaustufe stammen alle Positionen aus derselben planaren Skizze der aktiven Komponente. Der Aufsatz wächst senkrecht zur Skizzenebene. Die Richtung lässt sich umkehren.
 - Ohne Zielkörper entstehen eigenständige Volumenkörper. Mit Zielkörper werden alle Aufsätze mit ihm verbunden. Falls eine Verbindung fehlschlägt, benennt die Meldung soweit möglich die betroffene Position. Ein fehlgeschlagener Vorgang hinterlässt keine teilweise erzeugte Geometrie.
-- Offen für die Umsetzung: Prüfen, wie sich die Aufsatzmittelpunkte dauerhaft an die Quellskizze binden lassen und wie sich verschobene oder gelöschte Referenzpunkte verhalten. Das Verhalten vor der Festlegung mit René abstimmen.
+- Beide Auswahlfelder haben native Mindestzahl null; die eigene Validierung verlangt mindestens ein Positionsobjekt und höchstens einen Zielkörper. Die Vorselektion begrenzt die Zielkörperauswahl auf einen Körper. Ein Zielkörper ist nur bei „Durchgang durch Aufsatz und Grundkörper“ Pflicht; Sackloch, Aufsatz-Durchgang und Einschmelzsitz bleiben ohne Zielkörper gültig.
+- Der Dialog bietet beide Arten des Skizzenbezugs zur ausdrücklichen Auswahl an: verknüpfte Projektion (Mittelpunkte folgen den Quellpunkten) oder feste Positionen. Eine allgemeine Projektvoreinstellung ist noch nicht bestätigt. Verschieben und Löschen der Quellpunkte sind in Fusion zu prüfen; verlorene Referenzen dürfen nicht stillschweigend neu zugeordnet werden.
+- Für M2 ist ein parametrisches Design mit aktivierter Historie erforderlich. Quellskizze und optionaler Zielkörper gehören zur aktiven Komponente. Die originale Skizze wird nicht um zusätzliche Profilkreise erweitert; das Add-in erzeugt eigene, bemaßte Profilskizzen.
+- Die Auswahlvalidierung darf bei flächengebundenen Skizzen `referencePlane` nicht direkt auslesen und die Zeitleiste nicht bewegen. Die Referenzebene wird erst im Execute-Event einmalig vor dem Anlegen neuer Features mit zurückgesetzter Zeitleiste gelesen; die ursprüngliche Markerposition ist in jedem Fall wiederherzustellen. Die Quellskizze wird dabei nicht umdefiniert.
 
 ### Aufsatzform
 
@@ -84,6 +99,8 @@ Der Winkel wird zur Aufsatzachse gemessen. Der errechnete Fußdurchmesser ist im
 | Sitz für Einschmelzgewindeeinsatz | Sitzdurchmesser und Sitztiefe ab Oberseite, inklusive vorgesehenem Freiraum. Die Maße kommen aus dem Datenblatt oder einem Probedruck. Modelliert wird ein zylindrischer Sitz. |
 
 Die Bohrung muss an der Öffnung Material um sich behalten. Beim Kegelstumpf ist der obere Außendurchmesser dafür maßgebend. Beim beabsichtigten Schnitt durch den Grundkörper prüfen, dass andere Körper unangetastet bleiben.
+
+Beim Durchgang durch Aufsatz und Grundkörper alle Aufsätze zuerst mit dem gewählten Ziel verbinden. Die Bohrprofile vorher an den noch unveränderten Aufsatzoberseiten anlegen; anschließend ausschließlich den verbundenen Ergebniskörper durchgehend schneiden. Nach jedem Schnitt den aktuellen Ergebniskörper weiterverwenden und prüfen, dass sein Volumen abnimmt. Ohne Materialabtrag oder bei mehreren Ergebniskörpern die gesamte Befehlstransaktion mit Positionsangabe abbrechen. Bei Sackloch, Aufsatz-Durchgang und Einschmelzsitz bleibt die Reihenfolge Bohrung im Aufsatz, anschließend optionales Verbinden bestehen. Der angepasste Grundkörper-Durchgang ist in Fusion noch nachzuprüfen.
 
 ### Fußübergang
 

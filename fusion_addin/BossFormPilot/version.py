@@ -4,4 +4,4 @@ Das Add-in importiert diese Konstante über config.py.
 Versionsänderungen erfolgen ausschließlich nach Freigabe durch den Nutzer.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

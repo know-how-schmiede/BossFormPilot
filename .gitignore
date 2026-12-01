@@ -1,3 +1,7 @@
 # Von Python und Fusion erzeugte Laufzeitdateien.
 __pycache__/
 *.py[cod]
+
+# Rechnerbezogener, vom Nutzer bestaetigter Fusion-Zielpfad.
+tools/fusion.local.json
+tests/.copy-test-*/

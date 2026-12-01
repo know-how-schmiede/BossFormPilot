@@ -1,0 +1,94 @@
+# BossFormPilot – Bedienung in Bildern
+
+Projektversion: `0.2.0`
+
+Die Aufnahmen zeigen BossFormPilot `0.2.0` in Autodesk Fusion am 2026-12-01. Voraussetzung sind ein parametrisches Design mit aktivierter Historie, eine sichtbare planare Skizze und die passende aktive Komponente. Die Übernahme des aktuellen Plugin-Stands erfolgt nach der in der [README](../README.md#lokale-kopie-nach-fusion) beschriebenen Kopierfreigabe.
+
+## 1. BossFormPilot aufrufen
+
+Öffne **Volumenkörper → Erstellen** und klicke auf das türkisfarbene Aufsatzsymbol. Der Tooltip enthält den Namen und die Version des Plugins.
+
+![Menü Volumenkörper → Erstellen mit BossFormPilot-Symbol und Versions-Tooltip](../images/01-menue-volumenkoerper-erstellen.png)
+
+## 2. Dialog und Ausgangsmaße
+
+Der Reiter **Aufsatz erstellen** enthält Positionen, optionalen Zielkörper, Aufsatzform und Maße. Die Standardwerte sind 8 mm Höhe, 10 mm Außendurchmesser sowie ein Sackloch mit 3,2 mm Durchmesser und 6 mm Tiefe. Die Version steht in der Titelzeile.
+
+**Erstellen** wird erst bei gültiger Auswahl und gültigen Eingaben verfügbar. Wähle dafür auch den **Skizzenbezug**. Die Vorlagenverwaltung folgt in M4; die Live-Vorschau und Fußübergänge folgen in M3.
+
+![Ausgangsdialog mit Standardmaßen und noch fehlender Positionsauswahl](../images/02-dialog-aufsatz-erstellen.png)
+
+## 3. Positionen, Zielkörper und Bohrungsart wählen
+
+Wähle Skizzenpunkte oder gerade Skizzenlinien aus derselben Skizze. Eine Linie liefert beide Endpunkte; gemeinsame Ecken werden einmal verarbeitet. Der Status zeigt die Anzahl der eindeutigen Positionen.
+
+Wähle die Platte als **Zielkörper**, wenn die Aufsätze mit ihr verbunden werden sollen. Ohne Zielkörper entstehen eigenständige Körper. Quelle und Ziel gehören zur aktiven Komponente.
+
+Teststand: Die Erstellung ohne Zielkörper ist nach einer gemeldeten Dialogsperre erneut zu prüfen. Die Anpassung wurde nach ausdrücklicher Freigabe nach Fusion übernommen und die Dateiübernahme geprüft; der Fusion-Nachtest steht aus.
+
+| Bohrungsart | Verwendung |
+|---|---|
+| Sackloch | Bohrung ab Oberseite mit begrenzter Tiefe; die Tiefe muss kleiner als die Aufsatzhöhe sein. |
+| Durchgang durch den Aufsatz | Bohrung bis zur Aufsatzbasis; die Grundplatte wird dabei nicht zusätzlich geschnitten. |
+| Durchgang durch Aufsatz und Grundkörper | Bohrung auch durch den gewählten Zielkörper; ein Zielkörper ist erforderlich. |
+| Sitz für Einschmelzgewindeeinsatz | Zylindrischer Sitz mit eigenen Durchmesser- und Tiefenmaßen. |
+
+Das Beispiel zeigt zwei eindeutige Positionen, eine gewählte Platte und **Durchgang durch Aufsatz und Grundkörper**. Höhe: 6 mm, Außendurchmesser: 10 mm, Bohrungsdurchmesser: 3,2 mm.
+
+Unter **Skizzenbezug** kannst du **Mit Quellskizze verknüpfen** oder **Feste Positionen übernehmen** wählen. Verknüpfte Mittelpunkte sollen den Quellpunkten folgen; feste Positionen werden einmalig übernommen. Das Verhalten bei späteren Skizzenänderungen wird im [Prüfplan](../tests/MANUELLE_TESTS.md) gesondert geprüft.
+
+![Zwei Positionen und ein Zielkörper mit gewähltem Durchgang durch Aufsatz und Grundkörper](../images/03-positionen-zielkoerper-durchgang.png)
+
+## 4. Konische Aufsätze einstellen
+
+Wähle **Konisch** und stelle den Flankenwinkel zur Aufsatzachse ein. Verfügbar sind 15°, 30°, 45° und 60°. Der berechnete Fußdurchmesser wird im Dialog angezeigt.
+
+Das abgebildete Beispiel verwendet:
+
+| Einstellung | Wert |
+|---|---|
+| Höhe | 6 mm |
+| Oberer Außendurchmesser | 10 mm |
+| Flankenwinkel zur Achse | 30° |
+| Bohrungsdurchmesser | 3,2 mm |
+| Berechneter Fußdurchmesser | 16,928 mm |
+
+Die Berechnung lautet `D_Fuß = D_oben + 2 × Höhe × tan(Flankenwinkel)`. **Richtung umkehren** kehrt die Wuchsrichtung senkrecht zur Quellskizze um.
+
+Die im Modell bereits vorhandenen Körper bleiben beim Ändern der Dialogwerte bestehen. Neue Aufsätze entstehen erst nach **Erstellen**; eine Live-Vorschau ist in diesem Stand noch nicht vorhanden.
+
+![Konische Aufsatzform mit 6 mm Höhe, 10 mm oberem Durchmesser und 30 Grad Winkel](../images/04-konische-aufsaetze-parameter.png)
+
+## 5. Aufsätze erstellen
+
+Prüfe Auswahl und Maße und klicke auf **Erstellen**. Im gezeigten Ergebnis befinden sich zwei zylindrische und zwei konische Aufsätze auf derselben Platte. **Abbrechen** beendet den Dialog ohne die neue Geometrie anzulegen.
+
+![Ergebnis mit zwei zylindrischen und zwei konischen Aufsätzen samt Bohrungsöffnungen](../images/05-ergebnis-zylinder-und-kegelstumpf.png)
+
+## 6. Beispiel mit vier konischen Aufsätzen
+
+Vier eindeutige Positionen an den Ecken der Skizze ergeben in diesem Beispiel vier konische Aufsätze mit Bohrungsöffnungen.
+
+![Vier konische Aufsätze an den Ecken einer rechteckigen Skizze auf einer Platte](../images/06-ergebnis-vier-konische-aufsaetze.png)
+
+## Ergebnis kontrollieren
+
+Kontrolliere die Maße im Modell. Ob eine Bohrung auch durch die Grundplatte reicht, lässt sich an der Unterseite oder mit einer Schnittanalyse prüfen. Die gezeigten Oberansichten zeigen die Bohrungsöffnungen; die vollständige Durchbohrung und die Begrenzung auf den vorgesehenen Zielkörper werden in M2-04 geprüft.
+
+Die bisherigen Nutzertests bestätigen Einzel-/Mehrpunkterstellung, konische Aufsätze und die Tiefenprüfung. M2-02 mit Referenzzylinder, Sackloch und Richtungswechsel auf schräger Ebene ist bestanden. Weitere Abnahmen, einschließlich der konischen Referenzmaße, aller Winkel, Durchgangsmodi, Rückgängig und Skizzenbindung, stehen im [manuellen Prüfplan](../tests/MANUELLE_TESTS.md).
+
+Beim Grundkörper-Durchgang mit Linienauswahl meldet René inzwischen Aufsätze ohne Bohrungen. Der Ablauf wurde auf Verbinden vor dem Durchbohren umgestellt und um eine Materialabtragsprüfung ergänzt. Diese Anpassung sowie die Dialogfreigabe ohne Zielkörper wurden nach ausdrücklicher Freigabe nach Fusion kopiert und alle 31 Dateien per SHA-256 geprüft. Der Fusion-Nachtest steht aus; die Screenshots belegen diese Korrekturen noch nicht.
+
+## Dokumentierter Fehlerfall: fehlende Bohrungen
+
+Der zusätzliche Screenshot zeigt Aufsätze auf unterschiedlich orientierten Flächen. Bei zwei Aufsätzen auf der schrägen Fläche ist die Stirnfläche geschlossen; andere Aufsätze zeigen eine Bohrungsöffnung. Die zugehörigen Dialogparameter und die vollständige Durchbohrung des Grundkörpers sind aus dem Bild nicht ablesbar.
+
+![Fehlernachweis: zwei geschlossene Aufsatzstirnflächen neben Aufsätzen mit sichtbaren Bohrungsöffnungen](../images/07-fehler-fehlende-bohrungen-schraege-flaeche.png)
+
+Dieses Bild ergänzt den gemeldeten Fehler in M2-04 am Stand vor der aktuellen Kopie. Es ist keine Abnahme der inzwischen kopierten Änderung; deren Fusion-Nachtest steht weiterhin aus.
+
+Der anschließend gelieferte Dialog-Screenshot zeigt Version 0.2.0 mit einem gewählten Positionsobjekt, zwei erkannten Positionen und einem gewählten Zielkörper. Einstellungen: zylindrisch, Höhe 8 mm, Außendurchmesser 10 mm, Bohrungsdurchmesser 3,2 mm, Richtung nicht umgekehrt, **Durchgang durch Aufsatz und Grundkörper**, **Mit Quellskizze verknüpfen**. Der Status meldet zwei eindeutige Positionen; „Erstellen“ ist verfügbar. Der noch offene Dialog zeigt weder das Ergebnis dieses Aufrufs noch den vollständigen Bohrungsverlauf.
+
+![Dialog zum gemeldeten Fehler: zwei erkannte Positionen mit Zielkörper und Grundkörper-Durchgang](../images/08-fehler-grundkoerper-durchgang-dialog.png)
+
+[Zurück zur README](../README.md)

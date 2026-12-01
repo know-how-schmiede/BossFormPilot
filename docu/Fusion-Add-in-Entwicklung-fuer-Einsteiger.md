@@ -34,7 +34,7 @@ Sobald die Foundry-Skills verfügbar sind, kopiere die vollständigen Skill-Ordn
 
 ## 4. Jeden Schritt in Fusion prüfen
 
-Stoppe die installierte Kopie des Add-ins. Kopiere die aktualisierten Dateien aus dem Repo in den Testordner von Fusion und starte das Add-in erneut. Falls Fusion noch einen alten Stand lädt, starte Fusion neu.
+Stoppe die installierte Kopie des Add-ins. Falls der Fusion-AddIns-Ordner nicht sicher bekannt ist, fragt Codex nach seinem vollständigen Pfad. Prüfe die Vorschau mit `node tools/copy_to_fusion.cjs --dry-run`. Vor jeder echten Kopie fragt Codex ausdrücklich nach deiner Zustimmung; anschließend verlangt das Skript beim Lauf `node tools/copy_to_fusion.cjs` zusätzlich `JA`. Starte das Add-in nach dem Kopieren erneut. Falls Fusion noch einen alten Stand lädt, starte Fusion neu.
 
 - **Oberfläche:** Der Befehl erscheint mit Icon. Der Dialog öffnet und schließt sich. Nach Stoppen und erneutem Start erscheint der Befehl genau einmal.
 - **CAD-Funktion:** Lege ein Testbauteil an. Prüfe den Ausschnitt mit 22 mm Durchmesser und 7 mm Tiefe. Wiederhole den Test auf einer schrägen Fläche und prüfe die Orientierung. Teste anschließend Abbrechen und Rückgängig.

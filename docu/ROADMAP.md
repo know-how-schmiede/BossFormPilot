@@ -1,21 +1,22 @@
 # BossFormPilot – Roadmap
 
-Projektversion: `0.1.0`
+Projektversion: `0.2.0`
 
-Stand: 2026-12-01. Aktueller Meilenstein: **M1 – Gerüst**. René hat Start/Stop (M1-01) und die bisherige Versionsanzeige (M1-04) bestätigt. Die korrigierte Platzierung unter „Volumenkörper → Erstellen“, Dialog und Icons sowie die neue Versionsanzeige in der Titelzeile müssen noch in Fusion abgenommen werden.
+Stand: 2026-12-01. Aktueller Meilenstein: **M2 – Grundgeometrie**, Version `0.2.0` unverändert. Einzel-/Mehrpunkterstellung, Linien mit beiden Endpunkten, Tiefenprüfung und konische Aufsätze sind bestätigt; M2-02 ist bestanden. Gemeldet sind die Sperre ohne Zielkörper und fehlende Bohrungen beim Grundkörper-Durchgang mit Linienauswahl. Dialogvalidierung und Bohrungsablauf wurden angepasst; 46 Python-Tests bestehen. Beide Anpassungen sind nach ausdrücklicher Freigabe nach Fusion kopiert und anhand aller 31 Dateien per SHA-256 geprüft. Der Fusion-Nachtest steht aus.
 
 Die Funktionsvorgaben stehen in der [Projektarbeitsanleitung](BossFormPilot_CODEX_Arbeitsanleitung.md). Abnahmen werden im [Prüfplan](../tests/MANUELLE_TESTS.md) und Änderungen in der [Timeline](timeline.md) festgehalten. Ein Meilenstein ist erst abgeschlossen, wenn seine Kriterien nachweislich erfüllt sind.
 
 ## Versionsfreigabe
 
-- Für M1 hat René Version `0.1.0` bestätigt.
+- Für den Beginn von M1 hat René Version `0.1.0` bestätigt. Für die Ergänzung des Kopierskripts innerhalb von M1 hat er anschließend Version `0.1.1` vorgegeben.
+- Für M2 hat René den Vorschlag `0.2.0` ausdrücklich bestätigt.
 - Zu Beginn jedes weiteren Meilensteins schlägt Codex eine neue Version mit Begründung vor und übernimmt sie nach Renés Bestätigung.
 - Bei Änderungen innerhalb eines Meilensteins gibt René die Version an. Ohne neue Angabe bleibt die bestätigte Version bestehen; vor einer Versionsänderung wird nachgefragt.
 - Zentrale Quelle ist `fusion_addin/BossFormPilot/version.py`. README, Dokumentation, Plugin und Manifest verwenden diesen Stand; der Installer folgt in M5. Die Plugin-Versionsanzeige muss noch in Fusion geprüft werden.
 
 ## M1 – Gerüst
 
-Status: **Gerüst implementiert; wartet auf manuelle Fusion-Abnahme.**
+Status: **Vom Nutzer als Basis für den Übergang nach M2 freigegeben.** Detaillierte Auswahl-/Reiterfunktion wird mit M2 geprüft; dafür wird keine separate, nicht erfolgte M1-Abnahme behauptet.
 
 - [x] Pflichtordner und Zielordner für das Template anlegen.
 - [x] Version `0.1.0`, README, Roadmap, Timeline und Prüfplan vorbereiten.
@@ -30,22 +31,43 @@ Status: **Gerüst implementiert; wartet auf manuelle Fusion-Abnahme.**
 - [x] Bisherige Versionsanzeige in Fusion prüfen (M1-04, Rückmeldung von René).
 - [x] Menüwahl „Volumenkörper → Erstellen“ ausdrücklich erfragen, dokumentieren und Registrierung korrigieren.
 - [x] Versionsanzeige in die Dialog-Titelzeile verschieben und das Versionsfeld im Dialoginhalt entfernen.
-- [ ] Korrigierten Menüort, Öffnen und Schließen des Dialogs, Titelzeile und gewähltes Icon in Fusion prüfen.
+- [x] Rückmeldung zur Erreichbarkeit unter Volumenkörper dokumentieren; die vollständige Dialogabnahme von M1-02 bleibt offen.
+- [x] Bestätigten Fusion-Zielordner lokal speichern und Kopierskript mit Vorschau sowie ausdrücklicher Bestätigung erstellen und mit temporären Testordnern prüfen.
+- [x] Version `0.1.1` nach Nutzervorgabe in zentraler Datei, Manifest und aktueller Dokumentation übernehmen.
+- [x] Echte Kopie von Version `0.1.1` nach ausdrücklicher Nutzerfreigabe ausführen und Ergebnis anhand aller 29 Dateien prüfen und dokumentieren.
+- [x] Öffnen, Schließen/Abbrechen und erneutes Öffnen des Dialogs in Fusion prüfen (M1-03, Rückmeldung von René).
+- [x] Icon, Menüplatzierung, Titelzeile und Betrieb nach vollständigem Fusion-Neustart von René bestätigt.
+- [x] Übergang nach M2 auf Renés Auftrag dokumentieren; detaillierte Auswahl-/Reiterfunktion in M2 weiterprüfen.
 
 Abnahme: Genau ein Toolbar-Eintrag unter „Volumenkörper → Erstellen“ entsteht beim Starten und wird beim Stoppen entfernt. Ein erneuter Start erzeugt keine Duplikate. Der Dialog öffnet und schließt ohne Fehler oder bleibende Änderungen am Modell. Die Version aus `version.py` erscheint in der Titelzeile; ein Versionsfeld im Dialoginhalt entfällt. Das bestätigte türkisfarbene Aufsatzsymbol wird angezeigt. Die Fälle M1-01 bis M1-06 im Prüfplan sind bestanden.
 
 ## M2 – Grundgeometrie
 
-Status: **Geplant; Version wird zu Beginn vorgeschlagen.** Voraussetzung: M1 abgenommen.
+Status: **M2-02 und Linienendpunkte bestätigt; angepasste Dialogfreigabe und Grundkörper-Durchgang kopiert und Dateiübernahme geprüft, Fusion-Nachtest offen.** Version: `0.2.0` unverändert.
 
-- [ ] Einzelne Punkte und Linien aus derselben planaren Skizze auswerten; gemeinsame Endpunkte deduplizieren.
-- [ ] Zylindrische und konische Aufsätze sowie Richtungswechsel umsetzen.
-- [ ] Sackloch, beide Durchgangsmodi und Einschmelzsitz implementieren.
-- [ ] Eigenständige Körper und Verbindung mit einem optionalen Zielkörper ermöglichen.
-- [ ] Einheitenumrechnung und Maßberechnung zentral halten und ohne Fusion testen.
-- [ ] Ungültige Eingaben erklären, Teilgeometrie bei Fehlern vermeiden und Rückgängig prüfen.
+- [x] Einzelne Punkte und Linien aus derselben planaren Skizze auswerten; gemeinsame Endpunkte deduplizieren.
+- [x] Zylindrische und konische Aufsätze sowie Richtungswechsel implementieren.
+- [x] Sackloch, beide Durchgangsmodi und Einschmelzsitz implementieren.
+- [x] Eigenständige Körper und Verbindung mit einem optionalen Zielkörper implementieren.
+- [x] Einheitenumrechnung und Maßberechnung zentral halten und ohne Fusion testen.
+- [x] Auswahl und Maße validieren, Fehler mit Positionsangabe melden und bei Fehlern den Abbruch der Fusion-Befehlstransaktion anfordern.
+- [x] 46 Python-Tests einschließlich Regressionstests für Referenzebenen, optionale Zielkörper-/Auswahlvalidierung und Grundkörper-Durchgang an Linienendpunkten ausführen.
+- [x] Kopie von `0.2.0` ausdrücklich freigeben lassen, ausführen und alle 31 Zieldateien per SHA-256 prüfen.
+- [x] Gemeldeten BRepFace-Fehler der Referenzebenenabfrage im Repository korrigieren; Originalposition der Zeitleiste auch im Fehlerfall wiederherstellen.
+- [x] Korrigierten Stand nach erneuter ausdrücklicher Freigabe kopieren und alle 31 Dateien per SHA-256 prüfen.
+- [x] Nachtest nach der Referenzebenen-Korrektur dokumentieren: Erstellung an einem und mehreren Punkten funktioniert laut René. Die Markerposition wurde nicht gesondert bestätigt.
+- [x] Nutzerrückmeldung zur verhinderten Bohrungstiefe größer als die Aufsatzhöhe dokumentieren; weitere Grenz-/Fehlerfälle bleiben offen.
+- [x] Konische Aufsätze laut René erfolgreich; vier Exemplare mit Bohrungen im Screenshot dokumentieren. Referenzmaße und alle Winkel bleiben zur Prüfung offen.
+- [x] M2-02 von René als bestanden bestätigt: Referenzzylinder Ø 10 × 8 mm, Sackloch Ø 3,2 × 6 mm, 2 mm Boden sowie Orientierung/Richtungswechsel auch auf schräger Ebene.
+- [x] Linienauswahl mit Aufsätzen an beiden Endpunkten von René bestätigt.
+- [x] Dialogfreigabe bei leerem Zielkörper über eigene Anzahlprüfung und Vorselektion absichern; maximal ein Zielkörper, Pflichtziel nur für Grundkörper-Durchgang.
+- [x] Anpassungen von Dialogfreigabe und Grundkörper-Durchgang nach erneuter ausdrücklicher Zustimmung kopieren; alle 31 Dateien per SHA-256 und Zielmanifest auf Version `0.2.0` prüfen.
+- [ ] Erstellung ohne Zielkörper mit dem gerade kopierten Stand in Fusion nachtesten.
+- [x] Fehlende Bohrungen beim Grundkörper-Durchgang mit Linienauswahl dokumentieren; alle Aufsätze vor dem Durchgang verbinden und Materialabtrag je Bohrung prüfen.
+- [ ] Angepassten Grundkörper-Durchgang mit dem gerade kopierten Stand in Fusion prüfen: beide Linienendpunkte, Unterseite/Schnittanalyse und unveränderter Nachbarkörper; Punkt und Rechteck als Vergleich.
+- [ ] Geometrie, Richtungen, Körperbegrenzung, Skizzenbezug, vollständige Fehler-Rücknahme und Rückgängig in Fusion prüfen.
 
-Abnahme: Punkt, Linie und Rechteck ergeben 1, 2 und 4 Aufsätze. Die Referenzmaße, Bohrungsmodi und Richtungswechsel entsprechen der Projektbeschreibung. Benachbarte Körper bleiben erhalten. Ungültige Eingaben erzeugen keine Geometrie; eine erfolgreiche Erstellung lässt sich als ein Befehl rückgängig machen. Die Fälle M2-01 bis M2-06 sind bestanden.
+Abnahme: Punkt, Linie und Rechteck ergeben 1, 2 und 4 Aufsätze. Die Referenzmaße, Bohrungsmodi und Richtungswechsel entsprechen der Projektbeschreibung. Benachbarte Körper bleiben erhalten. Ungültige Eingaben erzeugen keine Geometrie; eine erfolgreiche Erstellung lässt sich als ein Befehl rückgängig machen. Die gewählte Skizzenbindung verhält sich nachvollziehbar bei Verschieben und Löschen der Quellpunkte. Die Fälle M2-01 bis M2-07 sind bestanden.
 
 ## M3 – Vorschau und Fußübergänge
 
@@ -90,7 +112,7 @@ Abnahme: ZIP und Installer enthalten den freigegebenen Versionsstand. Installati
 | Thema | Zu klären bis | Nächster Schritt |
 |---|---|---|
 | Fusion-Version für die manuelle Abnahme | M1 | Python 3.14.7 und lokale API-Definitionen wurden gefunden und geprüft. Die tatsächlich laufende Fusion-Version wird beim Add-in-Start protokolliert und muss ins Testprotokoll übernommen werden. |
-| Bindung der Aufsatzmittelpunkte an die Quellskizze | M2 | Verhalten bei verschobenen und gelöschten Referenzpunkten prüfen und mit René festlegen. |
+| Bindung der Aufsatzmittelpunkte an die Quellskizze | M2 | Beide Varianten sind im Dialog ausdrücklich wählbar; keine Projektvoreinstellung bestätigt. Verknüpfte Projektion sowie feste Positionen bei verschobenen/gelöschten Referenzen in Fusion prüfen (M2-07). |
 | Machbarkeit von Übergängen an konischen Aufsätzen und engen Abständen | M3 | Repräsentative Modelle in Fusion testen. |
 | Bibliothekspfad und Verhalten bei unlesbaren Vorlagen | M4 | Nutzerbezogenen Speicherort sowie Wiederherstellung festlegen. |
 | Installationspfade und Verhalten beim Update | M5 | Auf dem vorgesehenen Windows-/Fusion-System prüfen. |

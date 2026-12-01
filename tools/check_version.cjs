@@ -14,7 +14,10 @@ function checkVersion() {
     throw new Error('version.py muss genau eine Definition __version__ = "..." enthalten.');
   }
   const version = definitions[0][1];
-  const documents = ['README.md', 'docu/ROADMAP.md', 'tests/MANUELLE_TESTS.md'];
+  const documents = [
+    'README.md', 'docu/ROADMAP.md', 'docu/BossFormPilot_CODEX_Arbeitsanleitung.md',
+    'docu/SCREENSHOTS.md', 'tests/MANUELLE_TESTS.md',
+  ];
   for (const document of documents) {
     const content = fs.readFileSync(path.join(repoRoot, document), 'utf8');
     const matches = [...content.matchAll(/^Projektversion: `([^`\r\n]+)`\r?$/gm)];

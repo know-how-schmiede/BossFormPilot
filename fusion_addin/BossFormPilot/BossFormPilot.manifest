@@ -5,7 +5,7 @@
 	"description":	{
 		"":	"BossFormPilot – Schraubdome und Abstandshalter"
 	},
-	"version":	"0.1.0",
+	"version":	"0.2.0",
 	"runOnStartup":	false,
 	"supportedOS":	"windows|mac",
 	"editEnabled":	true,

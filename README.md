@@ -1,23 +1,61 @@
 # BossFormPilot
 
-Projektversion: `0.1.0`
+![BossFormPilot – Schraubdome und Abstandshalter](images/bossformpilot-banner.png)
 
-BossFormPilot ist ein geplantes Python-Add-in für Autodesk Fusion der Know-How-Schmiede. Es soll zylindrische und konische Schraubdome sowie Abstandshalter an ausgewählten Skizzenpositionen erstellen. Vorgesehen sind mehrere Bohrungsarten, eine Live-Vorschau, Fußübergänge und eine Vorlagenbibliothek.
+Projektversion: `0.2.0`
+
+BossFormPilot ist ein Python-Add-in für Autodesk Fusion der Know-How-Schmiede. Es erstellt zylindrische und konische Schraubdome sowie Abstandshalter an ausgewählten Skizzenpositionen. Die Grundgeometrie mit mehreren Bohrungsarten ist implementiert und zur Fusion-Abnahme vorbereitet. Live-Vorschau, Fußübergänge und Vorlagenbibliothek folgen in den nächsten Meilensteinen.
 
 ## Aktueller Stand
 
-Das von René bereitgestellte Fusion-Template ist eingebunden. Für Meilenstein 1 „Gerüst“ sind der Befehl „BossFormPilot“, die deutschen Reiter „Aufsatz erstellen“ und „Vorlagen verwalten“, die Positions- und Zielkörperauswahl sowie die Versionsanzeige implementiert. Version `0.1.0` wurde von René für diesen Meilenstein bestätigt.
+René hat die M1-Basis für den nächsten Schritt freigegeben: Icon, Menüplatzierung unter **Volumenkörper → Erstellen**, Versionsanzeige und Funktion nach Fusion-Neustart sind bestätigt. Version `0.2.0` wurde für M2 „Grundgeometrie“ ausdrücklich bestätigt.
 
-Das Dialoggerüst erzeugt noch keine Geometrie und lässt sich über „Schließen“ beenden. Die Palette-Beispielbefehle aus dem Template bleiben als Referenz im Quellcode, werden aber nicht registriert. René hat Start/Stop (M1-01) und die bisherige Versionsanzeige (M1-04) in Fusion bestätigt. Seine Menüwahl **Volumenkörper → Erstellen** ist jetzt implementiert; das türkisfarbene Aufsatzsymbol ist als Icon bestätigt. Die Version erscheint im Code ausschließlich im Dialogtitel „BossFormPilot – Version 0.1.0“, das bisherige Versionsfeld entfällt. Menüplatzierung, Dialog, neue Titelzeile und Icon-Darstellung sind noch in Fusion zu prüfen; M1 bleibt offen.
+M2 enthält Einzel- und Mehrfachpositionen, zylindrische und konische Aufsätze, Sackloch, Durchgang durch den Aufsatz, Durchgang einschließlich Zielkörper und Einschmelzsitz. Ohne Zielkörper entstehen eigene Körper; mit Zielkörper werden sie verbunden. Einheiten, Maße und Auswahl werden geprüft; Geometrie entsteht erst mit **Erstellen**. Bei Fehlern fordert der Befehl den Abbruch seiner gesamten Fusion-Transaktion an. Das tatsächliche Geometrie-, Rückgängig- und Fehlerverhalten ist noch nicht in Fusion abgenommen.
 
-## Fusion-Template und erster Funktionstest
+46 automatisierte Python-Tests sind bestanden. René bestätigt Einzel-/Mehrpunkterstellung, Aufsätze an beiden Endpunkten einer gewählten Linie, konische Aufsätze und die Tiefenprüfung. M2-02 mit Referenzzylinder, Sackloch und Richtungswechsel auf schräger Ebene ist bestanden. Zwei Fehler wurden gemeldet: Erstellen bleibt ohne Zielkörper gesperrt; beim Grundkörper-Durchgang mit Linienauswahl entstehen Aufsätze ohne Bohrungen. Die Dialogfreigabe und der Bohrungsablauf sind angepasst. Der Grundkörper-Durchgang schneidet jetzt erst nach dem Verbinden und prüft, ob Material entfernt wurde. Beide Anpassungen wurden am 2026-12-01 nach ausdrücklicher Freigabe nach Fusion kopiert; alle 31 Dateien sind per SHA-256 geprüft. Der Fusion-Nachtest und die übrige M2-Abnahme bleiben offen. Version und Titel bleiben **BossFormPilot – Version 0.2.0**.
 
-1. Erstelle in Autodesk Fusion ein leeres Python-Add-in mit dem Namen `BossFormPilot`.
-2. Kopiere den Inhalt dieses Add-in-Ordners nach [`fusion_addin/BossFormPilot/`](fusion_addin/BossFormPilot/). Kopiere die mitgelieferten Hilfsmodule und Ressourcen mit.
-3. Die Dateien `BossFormPilot.py` und `BossFormPilot.manifest` müssen direkt unter `fusion_addin/BossFormPilot/` liegen. Vermeide einen zusätzlichen verschachtelten Ordner `BossFormPilot/BossFormPilot/`. Die bereits angelegte `version.py` bleibt erhalten.
-4. Das aktuelle Template wurde bereits geprüft und die Projektversion eingebunden. Stoppe das Add-in, kopiere den vollständigen aktuellen Add-in-Ordner in deine Fusion-Installation und starte es erneut. Prüfe M1-02, M1-03, M1-05 und M1-06 aus dem [Prüfplan](tests/MANUELLE_TESTS.md): Aufruf unter „Volumenkörper → Erstellen“, beide Reiter, Schließen/erneutes Öffnen, Version in der Titelzeile und das bestätigte Icon.
+## Kurzanleitung
 
-Eine Installationsanleitung für den fertigen Stand und ein Installationspaket folgen in Meilenstein 5. Für die Entwicklung kopiert René den vollständigen Add-in-Ordner zur Prüfung manuell in seine Fusion-Installation.
+BossFormPilot ist unter **Volumenkörper → Erstellen** am türkisfarbenen Aufsatzsymbol erreichbar.
+
+![BossFormPilot im Menü Volumenkörper → Erstellen](images/01-menue-volumenkoerper-erstellen.png)
+
+1. Übernimm den aktuellen Add-in-Ordner erst nach der unten beschriebenen Kopierfreigabe. Stoppe das Add-in vor dem Kopieren und starte es danach erneut.
+2. Öffne ein parametrisches Design mit aktivierter Historie. Aktiviere die gewünschte Komponente und mache eine planare Quellskizze mit Punkten oder geraden Linien sichtbar.
+3. Öffne **Volumenkörper → Erstellen → BossFormPilot**. Wähle Punkte oder Linien derselben Skizze. Linien liefern beide Endpunkte; gemeinsame Ecken werden einmal verarbeitet.
+4. Wähle bei Bedarf einen Zielkörper derselben aktiven Komponente. Stelle Form, Höhe, oberen Außendurchmesser, Bohrungsart und Maße ein. Beim Kegelstumpf wird der Fußdurchmesser berechnet; über **Richtung umkehren** wächst der Aufsatz zur anderen Seite der Quellskizze.
+5. Wähle unter **Skizzenbezug** ausdrücklich zwischen verknüpften und festen Positionen. Verknüpfte Mittelpunkte sollen den Quellpunkten folgen; feste Positionen werden einmalig übernommen. Verschieben und Löschen der Quellpunkte sind Teil der Fusion-Abnahme.
+6. **Erstellen** erzeugt die Features; **Abbrechen** verwirft den Dialog ohne Geometrie. Der zweite Reiter ist bis M4 ein Hinweis auf die spätere Vorlagenverwaltung. Eine Live-Vorschau sowie Fase und Verrundung folgen in M3.
+
+Die [Bedienung in Bildern](docu/SCREENSHOTS.md) zeigt den vollständigen Ablauf mit Dialog, Positions- und Zielkörperauswahl, Bohrungsart und einem konischen Beispiel mit 30° Flankenwinkel.
+
+![Beispiel: vier konische Aufsätze mit Bohrungen auf einer Platte](images/06-ergebnis-vier-konische-aufsaetze.png)
+
+Die [M2-Prüffälle](tests/MANUELLE_TESTS.md) enthalten Referenzmaße und Erwartungen. Besonders zu prüfen sind die Orientierung auf schrägen Ebenen, die Begrenzung der Bohrung auf die ausgewählten Körper, die vollständige Rücknahme bei Fehlern und Rückgängig mit einem Schritt.
+
+Eine Installationsanleitung für den fertigen Stand und ein Installationspaket folgen in Meilenstein 5. Für die lokale Entwicklung gibt es bereits das Kopierskript.
+
+## Lokale Kopie nach Fusion
+
+Das Werkzeug [`tools/copy_to_fusion.cjs`](tools/copy_to_fusion.cjs) liest den bestätigten übergeordneten AddIns-Ordner aus der lokalen, von Git ausgeschlossenen Datei `tools/fusion.local.json` (Feld `fusionAddinsDir`). Es ergänzt den Ziel-Unterordner `BossFormPilot` automatisch. Bei unbekanntem Installationsordner fragt Codex bei Projektstart nach dem vollständigen Pfad.
+
+Vorschau ohne Änderung am Ziel:
+
+```powershell
+node .\tools\copy_to_fusion.cjs --dry-run
+```
+
+Vor jeder echten Kopie fragt Codex ausdrücklich, ob sie ausgeführt werden soll. Nach dieser Zustimmung und nachdem das Add-in in Fusion gestoppt wurde:
+
+```powershell
+node .\tools\copy_to_fusion.cjs
+```
+
+Das Skript zeigt Quelle, Ziel und Version an und verlangt `JA`. Ohne diese Bestätigung kopiert es nichts. Ein bestätigter Zielpfad oder eine frühere Zustimmung genügt nicht für einen neuen Kopiervorgang. Gleichnamige Dateien werden überschrieben; andere Zieldateien bleiben erhalten. Python-Caches und `.vscode` werden nicht mitkopiert. Danach das Add-in neu starten.
+
+Bevor Codex zu einem Fusion-Test auffordert, fragt Codex zuerst, ob der aktuelle Stand kopiert werden soll. Eine gerade mit Freigabe ausgeführte und geprüfte Kopie desselben unveränderten Stands gilt dabei als bereits erledigte Vorbereitung.
+
+Alternativ zur lokalen Konfiguration kann der vom Nutzer bestätigte Pfad explizit mit `--fusion-addins-dir "<vollständiger AddIns-Ordner>"` angegeben werden. Der Zielpfad wird nicht automatisch aus einem Standardverzeichnis erraten.
 
 ## Repository-Struktur
 
@@ -35,7 +73,7 @@ Eine Installationsanleitung für den fertigen Stand und ein Installationspaket f
 
 Die zentrale Versionsnummer steht in [`version.py`](fusion_addin/BossFormPilot/version.py). Bei einem neuen Roadmap-Meilenstein schlägt Codex eine Version vor; René bestätigt sie vor der Übernahme. Innerhalb eines Meilensteins gibt René die Version an. Dokumentation, Plugin und Paketierung verwenden diesen Stand.
 
-Die Versionsangaben in README, Roadmap und Prüfplan lassen sich mit dem vorhandenen Node.js vom Repo-Stamm aus prüfen:
+Die Versionsangaben in den aktuellen Projektdokumenten einschließlich der Bildanleitung lassen sich mit dem vorhandenen Node.js vom Repo-Stamm aus prüfen:
 
 ```powershell
 node .\tools\check_version.cjs
@@ -51,11 +89,18 @@ python -B -m unittest discover -s tests -p 'test_*.py' -v
 
 Wenn `python` lokal nur ein Windows-App-Alias ist, verwende stattdessen den vollständigen Pfad einer Python-Laufzeit. Für die bisherigen Prüfungen wurde Python `3.14.7` aus der vorhandenen Fusion-Installation verwendet. Die Tests simulieren die Fusion-Oberfläche; die manuellen Fusion-Funktionstests bleiben separat erforderlich.
 
+Das Kopierskript wird getrennt mit temporären Testordnern im Repository geprüft; die echte Fusion-Installation wird dabei nicht beschrieben:
+
+```powershell
+node --test .\tests\copy_to_fusion.test.cjs
+```
+
 ## Projektdokumentation
 
 Das eigene Aufsatzsymbol liegt als Vektorvorlage in [`images/BossFormPilot.svg`](images/BossFormPilot.svg). `node tools/build_icons.cjs` erzeugt daraus die SVG-Dateien in den Größen 16 und 32 für den Toolbar-Befehl sowie das Symbol für die Add-in-Übersicht. Die ursprünglichen Template-Symbole bleiben als Referenz erhalten, werden vom BossFormPilot-Befehl aber nicht verwendet.
 
 - [BossFormPilot-Arbeitsanleitung](docu/BossFormPilot_CODEX_Arbeitsanleitung.md): Funktionen und projektspezifische Regeln.
+- [Bedienung in Bildern](docu/SCREENSHOTS.md): Schrittfolge mit den Original-Screenshots aus Fusion.
 - [Allgemeine Codex-Arbeitsanleitung](docu/CODEX_Arbeitsanleitung.md): Arbeitsablauf und gemeinsame Regeln.
 - [Roadmap](docu/ROADMAP.md): Meilensteine, Abnahmekriterien und offene Entscheidungen.
 - [Timeline](docu/timeline.md): Änderungen, Prüfstand und geplante Commit-Titel.
