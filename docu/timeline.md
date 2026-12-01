@@ -1,14 +1,71 @@
 # BossFormPilot – Timeline
 
-Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge stehen direkt unter diesem Dateikopf; bei gleichem Datum steht der zuletzt entstandene Eintrag zuerst. Neue Einträge oben einfügen. Historische Versionsangaben bleiben erhalten. Ein geplanter Commit wurde noch nicht erstellt; Commit und Push erfolgen auf Renés Auftrag.
+Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge stehen direkt unter diesem Dateikopf; bei gleichem Datum steht der zuletzt entstandene Eintrag zuerst. Neue Einträge oben einfügen. Historische Versionsangaben bleiben erhalten. Ein geplanter Commit wurde noch nicht erstellt; Commit und Push erfolgen auf ausdrücklichen Auftrag.
+
+## 2026-12-01 – Personennamen aus der Dokumentation entfernt
+
+- **Version:** `0.2.2` unverändert; M2 – Grundgeometrie, Dokumentationspflege.
+- **Commit-Titel:** `Dokumentation ohne Namensbezug formulieren`
+- **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
+- Persönliche Namensnennungen und Zuschreibungen in README, Projektarbeitsanleitung, Roadmap, Bildanleitung, Prüfplan und historischen Timeline-Einträgen neutral formuliert. Freigaben, Teststände, Ergebnisse und Versionsangaben erhalten.
+- Namensspalte aus dem ausgeführten Testprotokoll entfernt; Beobachtungen und Testumgebung bleiben dokumentiert. Persönliche Benutzerverzeichnisse durch neutrale Pfadplatzhalter ersetzt; die bestätigte lokale Zielkonfiguration bleibt maßgeblich.
+- Die Vorgabe für namenlose Dokumentation und neutrale Rechnerpfade in beiden Arbeitsanleitungen festgehalten. Neueste Timeline-Einträge stehen weiterhin am Anfang.
+- Dokumentationsweite Namens-/Pfadprüfung, Versionsabgleich, lokale Verweise und Diff-Formatprüfung durchgeführt. Nur Dokumentation geändert; Plugin-Code, Version und installierter Stand bleiben unverändert. Keine erneute Kopie oder Wiederholung der unveränderten Code-Tests erforderlich.
+
+## 2026-12-01 – Screenshot zu komplexen Linienzügen in die Dokumentation integriert
+
+- **Version:** `0.2.2` unverändert; M2 – Grundgeometrie.
+- **Commit-Titel:** `Screenshot komplexer Linienzüge in README und Bildanleitung einbinden`
+- **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
+- Den vom Nutzer gelieferten Screenshot unverändert unter `images/09-komplexe-linienzuege-dialog-0.2.2.png` gespeichert und in README sowie Abschnitt 7 von `docu/SCREENSHOTS.md` eingebunden. Prüfprotokoll um den Bildnachweis ergänzt.
+- Bildbeschreibung: vorhandenes Modell mit mehreren Aufsätzen entlang eines zusammenhängenden Skizzenlinienzugs und seitlichen Aufsätzen; offener Dialog mit Titelversion `0.2.2`. Aktuelle Dialogwerte tabellarisch beschrieben.
+- Leere Positions-/Zielkörperauswahl, noch offener Skizzenbezug und gesperrtes Erstellen ausdrücklich erklärt. Die vorhandenen Aufsätze nicht als Vorschau oder Ergebnis der aktuell sichtbaren Dialogeingaben gewertet.
+- Versionszuordnung der Bildanleitung auf historische Aufnahmen `0.2.0` und das neue Bild `0.2.2` präzisiert. Bisherige Fehlerbilder und Abnahmen bleiben erhalten.
+- Originalübernahme per PNG-Signatur, Abmessungen 1510 × 877 Pixel und SHA-256 geprüft. Lokale Bild-/Dokumentverweise, Versionsabgleich und Diff-Formatprüfung durchgeführt.
+- Nur Bild und Dokumentation geändert; Plugin-Code, Version und installierter Stand bleiben unverändert. Keine erneute Kopie oder Wiederholung der unveränderten 64 Python-Tests erforderlich.
+
+## 2026-12-01 – Komplexe zusammenhängende Linienzüge erfolgreich getestet
+
+- **Version:** `0.2.2` unverändert; M2 – Grundgeometrie.
+- **Commit-Titel:** `Erfolgreichen Fusion-Test komplexer Linienzüge dokumentieren`
+- **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
+- Der Nutzer bestätigt: „es funktioniert auch mit komplexen zusammenhängenden Linienzügen ohne Probleme“. Die erfolgreiche Erstellung aus dieser Auswahlvariante unter M2-01 erfasst. Konkrete Positionszahl und Maßkonfiguration wurden nicht separat mitgeteilt.
+- Prüfplan, Roadmap und README ergänzt. Skizzenbindung bei Verschieben/Löschen, Rückgängig und weitere noch offene M2-Fälle werden durch diese Rückmeldung nicht als geprüft gewertet.
+- Nur Dokumentation geändert; Plugin-Code, Version und installierter Stand bleiben unverändert. Keine erneute Kopie oder Wiederholung der unveränderten 64 Python-Tests erforderlich; Versionsabgleich und Diff-Formatprüfung durchgeführt.
+
+## 2026-12-01 – Referenztest der Tiefenfreigabe und UI in 0.2.2 bestanden
+
+- **Version:** `0.2.2` unverändert; M2 – Grundgeometrie.
+- **Commit-Titel:** `Bestandenen Referenztest der Tiefenfreigabe in 0.2.2 dokumentieren`
+- **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
+- **Rückmeldung:** Der Nutzer antwortet auf die unmittelbar vorausgehende Testaufforderung mit „alles ok“. Damit den benannten Einschmelzsitz-Referenzfall als bestanden erfasst: Höhe 8 mm, Sitz Ø 5 × 4 mm, Schraubenbohrung Ø 3,2 × 10 mm, Warnung über 2 mm Eindringtiefe und erfolgreiche Erstellung mit Zielkörper. Ohne Ziel bleibt diese Tiefe gesperrt.
+- Icon, Menüort und Titelversion `0.2.2` waren Teil derselben Testaufforderung und sind ebenfalls bestätigt. Prüfplan für die UI-Nachkontrolle und M2-08 aktualisiert.
+- Keine pauschale Abnahme zusätzlicher Richtungs-/Form-/Linienvarianten, des Sacklochvergleichs oder der Nachbarkörperbegrenzung abgeleitet. Weitere offene M2-Fälle einschließlich Skizzenbindung und Rückgängig bleiben erhalten.
+- README, Roadmap, Projektarbeitsanleitung, Bildanleitung und manuellen Prüfplan auf den bestätigten Referenztest aktualisiert. Diesen neuen Eintrag am Anfang der Timeline eingefügt.
+- Nur Dokumentation geändert; Plugin-Code und Version seit den 64 bestandenen Python-Tests unverändert. Keine erneute Kopie oder Wiederholung der unveränderten Code-Tests nötig; Versionsabgleich und Diff-Formatprüfung durchgeführt.
+- **Nächster Test mit demselben installierten Stand:** Quellpunkt bei verknüpfter Position verschieben, feste Position zum Vergleich prüfen und erfolgreiche Erstellung mit einem Rückgängig entfernen. Für Tests dieses gerade freigegeben kopierten und verifizierten unveränderten Plugin-Stands keine neue Kopierfrage erforderlich.
+
+## 2026-12-01 – Version 0.2.2 nach Freigabe nach Fusion kopiert
+
+- **Version:** `0.2.2`; M2 – Grundgeometrie.
+- **Commit-Titel:** `Geprüfte Fusion-Kopie der Tiefenfreigabe in Version 0.2.2 dokumentieren`
+- **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
+- **Freigabe:** Der Nutzer genehmigt die konkrete Kopierfrage mit „ja“. Quelle, Ziel und Version vor dem Lauf angezeigt. Das Stoppen des Add-ins wurde angewiesen; eine separate Bestätigung dazu liegt nicht vor.
+- **Quelle:** `C:\Data\GitHub\BossFormPilot\fusion_addin\BossFormPilot`.
+- **Ziel:** `<Fusion-AddIns-Ordner>\BossFormPilot`.
+- Kopierskript mit der für diesen Lauf freigegebenen Antwort `JA` ausgeführt: 31 Dateien erfolgreich kopiert. Enthalten sind Version `0.2.2`, die größere zulässige Bohrungstiefe bei gewähltem Ziel, die nicht blockierende Warnung und der Schnitt am verbundenen Ergebniskörper.
+- **Prüfung:** Alle 31 Zieldateien stimmen per SHA-256 mit der Quelle überein; das installierte Manifest enthält `0.2.2`. Plugin-Code seit den 64 bestandenen Python-Tests unverändert; kein erneuter Testlauf allein wegen der Kopie erforderlich.
+- README, Roadmap, Projektarbeitsanleitung, Bildanleitung und manuellen Prüfplan auf „kopiert, Fusion-Nachtest offen“ aktualisiert. Diesen Eintrag entsprechend der neuen Regel am Anfang der Timeline eingefügt.
+- **Offen nach erneutem Start:** Menüort und Icon, Titel „BossFormPilot – Version 0.2.2“ und M2-08 prüfen. Referenz: Höhe 8 mm, Einschmelzsitz Ø 5 × 4 mm, Bohrung Ø 3,2 × 10 mm; Warnung über 2 mm Eindringtiefe, Erstellen verfügbar und Schnitt 2 mm über die Aufsatzbasis in den Zielkörper. Ohne Ziel die bisherige Höhenbegrenzung prüfen. Beide Formen/Richtungen, Nachbarkörper und Fehler-Rücknahme bleiben Bestandteil der Abnahme.
+- Für diese Nachtests des gerade freigegeben kopierten und verifizierten unveränderten Plugin-Stands ist keine erneute Kopierfrage erforderlich. Eine Laufzeitabnahme ist mit dem Dateivergleich noch nicht behauptet.
 
 ## 2026-12-01 – Version 0.2.2: tiefere Bohrung mit Zielkörper und neueste Timeline-Einträge zuerst
 
-- **Version:** `0.2.2`, ausdrücklich von René vorgegeben.
+- **Version:** `0.2.2`, ausdrücklich vom Nutzer vorgegeben.
 - **Meilenstein:** M2 – Grundgeometrie.
 - **Commit-Titel:** `Bohrungen in den Zielkörper zulassen und Timeline absteigend ordnen`
 - **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
-- **Abnahme des bisherigen Stands:** René bestätigt den benannten Einschmelzsitz-Nachtest unter `0.2.1` mit „ok, das geht auch“. Referenz-Sitzgeometrie mit tieferem Schraubenfreiraum im Prüfplan als bestanden erfasst; weitere Varianten nicht pauschal abgenommen.
+- **Abnahme des bisherigen Stands:** Der Nutzer bestätigt den benannten Einschmelzsitz-Nachtest unter `0.2.1` mit „ok, das geht auch“. Referenz-Sitzgeometrie mit tieferem Schraubenfreiraum im Prüfplan als bestanden erfasst; weitere Varianten nicht pauschal abgenommen.
 - **Anforderung:** Die kleinere Bohrung soll bei gewähltem Ziel tiefer als der Aufsatz reichen dürfen, mit Warnung im Dialog. Diese Tiefenfreigabe für Sackloch und Einschmelzsitz umgesetzt. Die Gesamttiefe bleibt ab der Aufsatzoberseite gemessen.
 - **Validierung:** Mit Ziel sind positive endliche Bohrungstiefen auch gleich/größer Aufsatzhöhe erlaubt. Ohne Ziel bleibt die Tiefe kleiner als die Höhe. Der größere Einschmelzsitz bleibt kürzer als Bohrungstiefe und Aufsatzhöhe; Wand-/Durchmesserprüfung bleibt erhalten.
 - **Warnung:** Bei Überschreitung der Höhe die rechnerische Eindringtiefe unter der Aufsatzbasis und mögliche Durchbohrung des Zielkörpers anzeigen. Erstellen bleibt bei sonst gültigen Eingaben verfügbar. Beispiel: 8 mm Höhe, 10 mm Bohrungstiefe ergibt Warnung über 2,000 mm im Ziel. Keine automatische Begrenzung auf unbekannte Zieldicke.
@@ -23,9 +80,9 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 - **Version:** `0.2.1`; M2 – Grundgeometrie.
 - **Commit-Titel:** `Geprüfte Fusion-Kopie des erweiterten Einschmelzsitzes dokumentieren`
 - **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
-- **Freigabe:** René genehmigt diesen konkreten Lauf mit „ja kopieren“. Quelle, Ziel und Version vor dem Lauf angezeigt. Das Stoppen des Add-ins wurde angewiesen; eine separate Bestätigung dazu liegt nicht vor.
+- **Freigabe:** Der Nutzer genehmigt diesen konkreten Lauf mit „ja kopieren“. Quelle, Ziel und Version vor dem Lauf angezeigt. Das Stoppen des Add-ins wurde angewiesen; eine separate Bestätigung dazu liegt nicht vor.
 - **Quelle:** `C:\Data\GitHub\BossFormPilot\fusion_addin\BossFormPilot`.
-- **Ziel:** `C:\Users\Rene\AppData\Roaming\Autodesk\Autodesk Fusion 360\API\AddIns\BossFormPilot`.
+- **Ziel:** `<Fusion-AddIns-Ordner>\BossFormPilot`.
 - Kopierskript mit der für diesen Lauf freigegebenen Antwort `JA` ausgeführt: 31 Dateien erfolgreich kopiert. Enthalten sind Version `0.2.1`, getrennte Einschmelzmaße und die zweistufige Geometrie mit tieferem Schraubenfreiraum.
 - **Prüfung:** Alle 31 Zieldateien stimmen per SHA-256 mit der Quelle überein; das installierte Manifest enthält `0.2.1`. Plugin-Code seit den 56 bestandenen Python-Tests unverändert; kein erneuter Testlauf allein wegen der Kopie erforderlich.
 - README, Roadmap, Bildanleitung und manuellen Prüfplan auf „kopiert, Fusion-Nachtest offen“ aktualisiert. Für die folgenden Tests dieses unveränderten Plugin-Stands ist keine erneute Kopierfrage nötig.
@@ -33,7 +90,7 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 
 ## 2026-12-01 – Einschmelzsitz und tieferen Schraubenfreiraum trennen
 
-- **Version:** `0.2.1` unverändert, zuletzt ausdrücklich von René vorgegeben.
+- **Version:** `0.2.1` unverändert, zuletzt ausdrücklich vom Nutzer vorgegeben.
 - **Meilenstein:** M2 – Grundgeometrie; Vorbereitung der Parameter für M4 – Vorlagenbibliothek.
 - **Commit-Titel:** `Einschmelzsitz um getrennte Sitzmaße und tieferen Schraubenfreiraum erweitern`
 - **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
@@ -49,7 +106,7 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 
 ## 2026-12-01 – Projektversion auf Nutzervorgabe auf 0.2.1 gesetzt
 
-- **Version:** `0.2.1`, ausdrücklich von René mit „setze die Version auf 0.2.1“ vorgegeben.
+- **Version:** `0.2.1`, ausdrücklich vom Nutzer mit „setze die Version auf 0.2.1“ vorgegeben.
 - **Meilenstein:** Weiterhin M2 – Grundgeometrie; kein Meilensteinwechsel und keine neue Funktionsänderung.
 - **Commit-Titel:** `Projektversion auf 0.2.1 setzen`
 - **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
@@ -63,7 +120,7 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 - **Version:** `0.2.0` unverändert; M2 – Grundgeometrie.
 - **Commit-Titel:** `Grundkörper-Durchgang mit konischen Aufsätzen als geprüft dokumentieren`
 - **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
-- René ergänzt zum erfolgreichen Grundkörper-Durchgang „mit Konisch auch“. Die konische Aufsatzform für diesen Nachtest ebenfalls als bestanden erfasst; M2-04 bleibt wegen weiterer offener Varianten teilweise bestanden.
+- Der Nutzer ergänzt zum erfolgreichen Grundkörper-Durchgang „mit Konisch auch“. Die konische Aufsatzform für diesen Nachtest ebenfalls als bestanden erfasst; M2-04 bleibt wegen weiterer offener Varianten teilweise bestanden.
 - Prüfplan, Roadmap und README ergänzt. Keine Abnahme sämtlicher Winkel/Referenzmaße oder der Erstellung ohne Zielkörper aus dieser Rückmeldung abgeleitet.
 - Nur Dokumentation geändert. Version und installierter Plugin-Stand unverändert; keine Kopie oder Wiederholung der unveränderten Python-Tests erforderlich. Versionsabgleich und Diff-Formatprüfung durchgeführt.
 
@@ -72,7 +129,7 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 - **Version:** `0.2.0` unverändert; M2 – Grundgeometrie.
 - **Commit-Titel:** `Erfolgreichen Fusion-Nachtest des Grundkörper-Durchgangs dokumentieren`
 - **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
-- **Rückmeldung:** René meldet nach der zuletzt freigegebenen Kopie „funktioniert jetzt“. Den zuvor fehlgeschlagenen Grundkörper-Durchgang mit der Ausdehnung bis zur fernen Körperseite als bestanden dokumentiert. Die vorausgehende Testaufforderung bezog sich auf den bisherigen Fall mit Linienauswahl und Kontrolle des Durchgangs; keine pauschale Abnahme aller M2-Varianten abgeleitet.
+- **Rückmeldung:** Der Nutzer meldet nach der zuletzt freigegebenen Kopie „funktioniert jetzt“. Den zuvor fehlgeschlagenen Grundkörper-Durchgang mit der Ausdehnung bis zur fernen Körperseite als bestanden dokumentiert. Die vorausgehende Testaufforderung bezog sich auf den bisherigen Fall mit Linienauswahl und Kontrolle des Durchgangs; keine pauschale Abnahme aller M2-Varianten abgeleitet.
 - Die vollständige Rücknahme des vorherigen Fehlers war bereits separat bestätigt. Erstellung ohne Zielkörper, Nachbarkörperbegrenzung, Einschmelzsitz-Maße, Skizzenbindung, Rückgängig und weitere offene Teilprüfungen bleiben erhalten. M2-04 ist teilweise bestanden; M2 bleibt offen.
 - README, Roadmap, Projektarbeitsanleitung, Bildanleitung und manuellen Prüfplan aktualisiert. Fehler-Screenshots bleiben als historische Nachweise gekennzeichnet; kein neuer Ergebnis-Screenshot erfunden.
 - Nur Dokumentation geändert, Plugin-Code und Version unverändert. Keine erneute Kopie und keine Wiederholung der unveränderten 48 Python-Tests erforderlich; Versionsabgleich und Diff-Formatprüfung durchgeführt.
@@ -83,9 +140,9 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 - **Version:** `0.2.0` unverändert; M2 – Grundgeometrie.
 - **Commit-Titel:** `Fusion-Kopie der Ausdehnung bis zur Körperrückseite dokumentieren`
 - **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
-- **Freigabe:** René genehmigt diesen konkreten Lauf mit „du kannst kopieren“. Quelle, Ziel und Version vor dem Lauf angezeigt; das Stoppen des Add-ins angewiesen, aber nicht separat als erfolgt bestätigt.
+- **Freigabe:** Der Nutzer genehmigt diesen konkreten Lauf mit „du kannst kopieren“. Quelle, Ziel und Version vor dem Lauf angezeigt; das Stoppen des Add-ins angewiesen, aber nicht separat als erfolgt bestätigt.
 - **Quelle:** `C:\Data\GitHub\BossFormPilot\fusion_addin\BossFormPilot`.
-- **Ziel:** `C:\Users\Rene\AppData\Roaming\Autodesk\Autodesk Fusion 360\API\AddIns\BossFormPilot`.
+- **Ziel:** `<Fusion-AddIns-Ordner>\BossFormPilot`.
 - Kopierskript mit der für diesen Lauf freigegebenen Antwort `JA` ausgeführt: 31 Dateien erfolgreich kopiert. Enthalten sind die Ausdehnung bis zur fernen Körperseite und die genaue Vorher-/Nachher-Volumendiagnose.
 - **Prüfung:** Alle 31 Zieldateien stimmen per SHA-256 mit der Quelle überein; das Zielmanifest enthält `0.2.0`. Der Plugin-Code bleibt seit den 48 bestandenen Python-Tests unverändert.
 - README, Roadmap, Projektarbeitsanleitung, Bildanleitung und manuellen Prüfplan auf „kopiert, Fusion-Nachtest offen“ aktualisiert. Keine erneute Kopierfrage für den Nachtest dieses unveränderten Plugin-Stands erforderlich.
@@ -97,7 +154,7 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 - **Commit-Titel:** `Grundkörper-Durchgang bis zur fernen Körperseite definieren`
 - **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
 - **Rückmeldung:** Der zuletzt freigegeben kopierte Stand scheitert an Position 1 mit „Die Durchgangsbohrung hat kein Material aus dem verbundenen Körper entfernt.“ Der Traceback erreicht die Materialabtragsprüfung nach dem Schnitt. Die vorherige Umstellung auf Verbinden vor dem Bohren hat den Fehler damit noch nicht behoben.
-- Auf Nachfrage bestätigt René die vollständige Wiederherstellung des Modellzustands nach diesem Fehler. Diesen konkreten Rücknahmefall unter M2-06 als bestanden erfasst; andere Fehlerfälle und Rückgängig bleiben offen.
+- Auf Nachfrage bestätigt der Nutzer die vollständige Wiederherstellung des Modellzustands nach diesem Fehler. Diesen konkreten Rücknahmefall unter M2-06 als bestanden erfasst; andere Fehlerfälle und Rückgängig bleiben offen.
 - Die vorangestellte Erfolgsmeldung „1 Aufsatz/Aufsätze erstellt“ ist keinem bestimmten Modus zugeordnet; daraus keine Abnahme der Erstellung ohne Ziel oder des Grundkörper-Durchgangs abgeleitet.
 - **Weitere Anpassung:** Statt `ThroughAllExtentDefinition` wird `ToEntityExtentDefinition` mit ausschließlich dem verbundenen Schnittkörper und `isMinimumSolution = False` verwendet. Nach der [Autodesk-Referenz](https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_ToEntityExtentDefinition.htm) bedeutet dies bei einem Körper die ferne statt der nahen Seite. Die API-Definition der lokalen Fusion-Installation bestätigt diese Eigenschaft. Die gewählte Extrusionsrichtung bleibt erhalten; keine feste Ersatzlänge oder automatische zweite Schnittausführung eingeführt.
 - Genau einen Schnittteilnehmer voraussetzen; der nächste Schnitt verwendet weiterhin den aktuellen Ergebniskörper. Sackloch, Aufsatz-Durchgang und Einschmelzsitz behalten ihre bisherige Längenausdehnung.
@@ -111,9 +168,9 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 - **Version:** `0.2.0` unverändert; M2 – Grundgeometrie.
 - **Commit-Titel:** `Geprüfte Fusion-Kopie der Dialog- und Durchgangskorrektur dokumentieren`
 - **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
-- **Freigabe:** René beauftragt die konkrete Kopie mit „ja bittre kopieren“. Quelle, Ziel und Version wurden vor dem Lauf angezeigt. Das Stoppen des Add-ins wurde angewiesen; eine separate Bestätigung dazu liegt nicht vor.
+- **Freigabe:** Der Nutzer beauftragt die konkrete Kopie mit „ja bittre kopieren“. Quelle, Ziel und Version wurden vor dem Lauf angezeigt. Das Stoppen des Add-ins wurde angewiesen; eine separate Bestätigung dazu liegt nicht vor.
 - **Quelle:** `C:\Data\GitHub\BossFormPilot\fusion_addin\BossFormPilot`.
-- **Ziel:** `C:\Users\Rene\AppData\Roaming\Autodesk\Autodesk Fusion 360\API\AddIns\BossFormPilot`.
+- **Ziel:** `<Fusion-AddIns-Ordner>\BossFormPilot`.
 - Das vorhandene Kopierskript mit der für diesen Lauf freigegebenen Antwort `JA` ausgeführt: 31 Dateien kopiert, Prozess erfolgreich beendet. Enthalten sind die eigene Auswahlvalidierung für den optionalen Zielkörper sowie der Grundkörper-Durchgang nach dem Verbinden mit Materialabtragsprüfung.
 - **Dateiübernahme geprüft:** Alle 31 Dateien stimmen per SHA-256 mit der Quelle überein; das installierte Manifest enthält Version `0.2.0`. Andere Zieldateien werden vom Skript nicht gelöscht; Python-Caches und lokale IDE-Dateien werden nicht kopiert.
 - README, Roadmap, Bildanleitung und Prüfplan auf „kopiert, Fusion-Nachtest offen“ aktualisiert. Der Plugin-Code bleibt seit den 46 bestandenen Python-Tests unverändert; kein erneuter Testlauf allein wegen der Kopie erforderlich.
@@ -149,7 +206,7 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 
 ### Rückmeldung und Untersuchung
 
-- René meldet fehlende Bohrungen bei „Durchgang durch Aufsatz und Grundkörper“ mit einer ausgewählten Linie. Auf Nachfrage bestätigt: Die Aufsätze entstehen, die Bohrungen fehlen vollständig. In einer anderen Konfiguration hatte es funktioniert.
+- Der Nutzer meldet fehlende Bohrungen bei „Durchgang durch Aufsatz und Grundkörper“ mit einer ausgewählten Linie. Auf Nachfrage bestätigt: Die Aufsätze entstehen, die Bohrungen fehlen vollständig. In einer anderen Konfiguration hatte es funktioniert.
 - Linien und Punkte verwenden nach Auflösung der Endpunkte denselben Geometriepfad. Der bisherige Ablauf schneidet getrennte Aufsätze und Zielkörper vor dem anschließenden Verbinden. Ob dabei im konkreten Modell Schnittteilnehmer, Topologieänderungen oder das Verbinden ursächlich waren, ist ohne Fusion-Nachtest nicht nachgewiesen.
 - Den installierten Stand lesend verglichen: Vor dieser Änderung sind `geometry.py` und `version.py` per SHA-256 identisch mit der Repository-Fassung; der Dialogcode weicht wegen der noch nicht kopierten Anpassung der Auswahlvalidierung ab. Die neue Fehlermeldung wurde somit nicht als Test der ausstehenden Dialoganpassung gewertet.
 
@@ -177,8 +234,8 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 
 ### Rückmeldungen und Untersuchung
 
-- René bestätigt die Linienauswahl: An beiden Endpunkten wird ein Aufsatz erstellt. Dies als bestandenen Teil von M2-01 erfasst; gemeinsame Endpunkte mehrerer Linien bleiben gesondert zu prüfen.
-- Ohne Zielkörper bleibt Erstellen/OK deaktiviert. René ordnet den Fehler einer ohne Ziel zulässigen Bohrungsart zu (Sackloch, Aufsatz-Durchgang oder Einschmelzsitz). Konkrete Art und Text der Statuszeile sind noch nicht einzeln mitgeteilt.
+- Der Nutzer bestätigt die Linienauswahl: An beiden Endpunkten wird ein Aufsatz erstellt. Dies als bestandenen Teil von M2-01 erfasst; gemeinsame Endpunkte mehrerer Linien bleiben gesondert zu prüfen.
+- Ohne Zielkörper bleibt Erstellen/OK deaktiviert. Der Nutzer ordnet den Fehler einer ohne Ziel zulässigen Bohrungsart zu (Sackloch, Aufsatz-Durchgang oder Einschmelzsitz). Konkrete Art und Text der Statuszeile sind noch nicht einzeln mitgeteilt.
 - Die bestehende Maß-/Auswahlprüfung erlaubt diese Modi bereits ohne Ziel. Als mögliche Ursache wird die native Freigabelogik bei mehreren Auswahlfeldern behandelt; ein gleichartiges Problem ist mit einem direkt gezeigten Lösungsbeispiel im [Autodesk-Forum](https://forums.autodesk.com/t5/fusion-api-and-scripts-forum/validateinputs-broken-with-multiple-selectioninputs/td-p/11025443) beschrieben. Die Ursache des konkreten Fusion-Laufs ist damit noch nicht abschließend nachgewiesen.
 
 ### Anpassung
@@ -202,7 +259,7 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 - **Meilenstein:** M2 – Grundgeometrie; weitere Teilabnahme.
 - **Commit-Titel:** `Bestandenen Fusion-Referenztest M2-02 dokumentieren`
 - **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
-- **Rückmeldung:** René meldet ausdrücklich „M2-02 geht“. Den benannten Prüffall als bestanden erfasst: Zylinder Ø 10 mm, Höhe 8 mm, Sackloch Ø 3,2 mm mit 6 mm Tiefe und 2 mm Boden sowie Orientierung und Richtungswechsel auf schräger Ebene.
+- **Rückmeldung:** Der Nutzer meldet ausdrücklich „M2-02 geht“. Den benannten Prüffall als bestanden erfasst: Zylinder Ø 10 mm, Höhe 8 mm, Sackloch Ø 3,2 mm mit 6 mm Tiefe und 2 mm Boden sowie Orientierung und Richtungswechsel auf schräger Ebene.
 - **Dokumentation:** Prüfplan, Roadmap, README und Bildanleitung auf den bestätigten Teststand aktualisiert.
 - **Änderungsumfang:** Nur Dokumentation; kein Plugin-Code und keine Version geändert, keine erneute Kopie ausgeführt. Der zuletzt freigegeben kopierte Stand bleibt für die übrigen Tests verwendbar.
 - **Offen:** M2-01 und M2-03 teilweise, M2-04/M2-05, weitere Fälle von M2-06 sowie M2-07. M2 bleibt bis zur vollständigen Abnahme offen.
@@ -218,7 +275,7 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 
 - Die sieben mit dem Dokumentationsauftrag gelieferten Screenshots unverändert aus den Originalanhängen übernommen. Ein identisches Duplikat nur einmal gespeichert; sechs verschiedene PNG-Dateien liegen unter `images/`.
 - Dateinamen nach der Bedienfolge vergeben: `01-menue-volumenkoerper-erstellen.png`, `02-dialog-aufsatz-erstellen.png`, `03-positionen-zielkoerper-durchgang.png`, `04-konische-aufsaetze-parameter.png`, `05-ergebnis-zylinder-und-kegelstumpf.png` und `06-ergebnis-vier-konische-aufsaetze.png`.
-- René stellt das Banner im `images`-Ordner bereit. `BossFormPilot mit zwei Schraubdomen.png` ohne Änderung des Bildinhalts in `bossformpilot-banner.png` umbenannt und oben in der README eingebunden.
+- Der Nutzer stellt das Banner im `images`-Ordner bereit. `BossFormPilot mit zwei Schraubdomen.png` ohne Änderung des Bildinhalts in `bossformpilot-banner.png` umbenannt und oben in der README eingebunden.
 - `docu/SCREENSHOTS.md` als verlinkte Bedienung in Bildern angelegt: Aufruf im Menü, Ausgangsdialog, Positions-/Zielkörperauswahl, Bohrungsarten, konische Parameter sowie gemischtes und konisches Ergebnis.
 - README um Menübild, Ergebnisbild und den direkten Verweis auf die ausführliche Bildanleitung ergänzt; die wichtigen Schritte bleiben als Kurzanleitung enthalten.
 - Das sichtbare konische Parameterbeispiel verwendet 6 mm Höhe, 10 mm oberen Durchmesser und 30°; der angezeigte Fußdurchmesser ist 16,928 mm. Eine Oberansicht allein bestätigt keine vollständige Durchbohrung der Platte. Entsprechende Prüfungen bleiben in M2-04 offen.
@@ -238,7 +295,7 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 - **Meilenstein:** M2 – Grundgeometrie; weitere Teilabnahme.
 - **Commit-Titel:** `Erfolgreiche konische Mehrfacherstellung in Fusion dokumentieren`
 - **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
-- **Rückmeldung:** René meldet „konische Aufsätze gehen auch“ und liefert einen Screenshot mit vier konischen Aufsätzen samt Bohrungen an den Ecken einer rechteckigen Skizze auf einer Platte.
+- **Rückmeldung:** Der Nutzer meldet „konische Aufsätze gehen auch“ und liefert einen Screenshot mit vier konischen Aufsätzen samt Bohrungen an den Ecken einer rechteckigen Skizze auf einer Platte.
 - **Bewertung:** Konische Erstellung in M2-03 bestätigt; die vier sichtbaren Aufsätze ergänzen den Befund zu M2-01. Das Bild enthält keine Maß- oder Winkelanzeige. Deshalb gelten der genaue Fußdurchmesser, die Referenzmaße und alle vier Winkelwerte weiterhin nicht als separat geprüft. Die Art der Positionsauswahl und Deduplizierung wurden ebenfalls nicht mitgeteilt.
 - **Dokumentation:** Prüfplan, Roadmap und README aktualisiert. Kein Plugin-Code geändert und keine erneute Kopie ausgeführt; der verifiziert kopierte Stand ist unverändert.
 - **Offen:** Restliche M2-Prüfungen einschließlich beider Durchgangsmodi, Körperbegrenzung, Richtungswechsel, Einschmelzsitz, Fehler-Rücknahme, Rückgängig und Skizzenbezug. M2 bleibt offen.
@@ -249,7 +306,7 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 - **Meilenstein:** M2 – Grundgeometrie; teilweise in Fusion bestätigt.
 - **Commit-Titel:** `Erfolgreiche Einzel- und Mehrpunkterstellung sowie Tiefenprüfung dokumentieren`
 - **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
-- **Rückmeldung:** René bestätigt: Erstellen funktioniert an einem und mit mehreren Punkten. Die Bohrungstiefe wird geprüft und kann nicht größer als die Höhe sein.
+- **Rückmeldung:** Der Nutzer bestätigt: Erstellen funktioniert an einem und mit mehreren Punkten. Die Bohrungstiefe wird geprüft und kann nicht größer als die Höhe sein.
 - **Bewertung:** M2-01 für Einzel-/Mehrpunkterstellung und M2-06 für die Tiefenbegrenzung teilweise bestanden. Die genaue Linien-/Rechteckzählung, Deduplizierung, Wiederherstellung der Markerposition und der Grenzfall Tiefe gleich Höhe wurden nicht separat bestätigt.
 - **Dokumentation:** Prüfplan, Roadmap und README aktualisiert. Kein Plugin-Code geändert, keine erneute Kopie ausgeführt; der zuletzt kopierte Stand bleibt für weitere Tests verwendbar.
 - **Offen:** Referenzmaße im Modell, Kegelstumpf und Winkel, Richtungswechsel, beide Durchgangsmodi mit Körperbegrenzung, Einschmelzsitz, Fehler-Rücknahme, Rückgängig und Skizzenbindung. M2 bleibt bis zur vollständigen Abnahme offen.
@@ -260,7 +317,7 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 - **Meilenstein:** M2 – Grundgeometrie; Nachtest offen.
 - **Commit-Titel:** `Übernahme der Referenzebenen-Korrektur nach Fusion dokumentieren`
 - **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
-- **Freigabe:** René beantwortet die Frage nach der erneuten Kopie des korrigierten Stands mit „ja“.
+- **Freigabe:** Der Nutzer beantwortet die Frage nach der erneuten Kopie des korrigierten Stands mit „ja“.
 - **Ausführung:** `tools/copy_to_fusion.cjs` nach Freigabe ausgeführt und die Skriptnachfrage daraufhin mit `JA` beantwortet. 31 vorhandene Plugin-Dateien aus `fusion_addin/BossFormPilot/` in den bestätigten Zielordner kopiert; keine zusätzlichen Zieldateien gelöscht.
 - **Prüfung:** Alle 31 Zieldateien sind per SHA-256 identisch mit der Quelle. Das installierte Manifest enthält `0.2.0`.
 - **Dokumentation:** README, Roadmap und Prüfplan auf die erfolgte Übernahme aktualisiert. Kein Plugin-Code nach der Kopie verändert.
@@ -275,7 +332,7 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 
 ### Fehlerbericht und Ursache
 
-- Renés Screenshot zeigt zwei ausgewählte Positionsobjekte, einen Zielkörper und die Standardmaße für einen Zylinder mit Sackloch. Der Status meldet „3 : referencePlane is a BRepFace - need to roll timeline back before sketch“; Erstellen ist deaktiviert.
+- Der bereitgestellte Screenshot zeigt zwei ausgewählte Positionsobjekte, einen Zielkörper und die Standardmaße für einen Zylinder mit Sackloch. Der Status meldet „3 : referencePlane is a BRepFace - need to roll timeline back before sketch“; Erstellen ist deaktiviert.
 - Ursache im Code: Die lesende Auswahlvalidierung greift auf `source_sketch.referencePlane` zu. Fusion verlangt im gemeldeten flächengebundenen Fall dafür einen Zeitleistenstand vor der Skizze. Der gleiche ungesicherte Zugriff lag zusätzlich innerhalb der Schleife zur Geometrieerstellung.
 - M2-01 als fehlgeschlagen dokumentiert; kein Geometrie-Prüffall als bestanden gewertet.
 
@@ -300,7 +357,7 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 - **Meilenstein:** M2 – Grundgeometrie; Dateiübernahme abgeschlossen, Fusion-Abnahme offen.
 - **Commit-Titel:** `Verifizierte Fusion-Übernahme von Version 0.2.0 dokumentieren`
 - **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
-- **Freigabe:** René beantwortet die konkrete Frage nach der Kopie von Version `0.2.0` mit 31 Dateien in seinen bestätigten Fusion-Ordner mit „ja“.
+- **Freigabe:** Der Nutzer beantwortet die konkrete Frage nach der Kopie von Version `0.2.0` mit 31 Dateien in seinen bestätigten Fusion-Ordner mit „ja“.
 - **Ausführung:** `tools/copy_to_fusion.cjs` nach dieser Freigabe gestartet und dessen `JA`-Nachfrage auf Grundlage des konkreten Auftrags beantwortet. 31 Dateien kopiert: 29 bestehende Dateipfade überschrieben, `model.py` und `geometry.py` ergänzt. Zusätzliche Zieldateien nicht gelöscht; Python-Caches und `.vscode` ausgelassen.
 - **Quelle:** `fusion_addin/BossFormPilot/` im Repository.
 - **Ziel:** `BossFormPilot` im bestätigten Fusion-AddIns-Verzeichnis aus `tools/fusion.local.json`.
@@ -310,14 +367,14 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 
 ## 2026-12-01 – M1-Basis freigegeben und M2-Grundgeometrie implementiert
 
-- **Version:** `0.2.0`, zu Beginn von M2 vorgeschlagen und von René ausdrücklich bestätigt.
+- **Version:** `0.2.0`, zu Beginn von M2 vorgeschlagen und vom Nutzer ausdrücklich bestätigt.
 - **Meilenstein:** M2 – Grundgeometrie; Implementierung und automatisierte Vorprüfungen abgeschlossen, Fusion-Abnahme offen.
 - **Commit-Titel:** `Grundgeometrie für Schraubdome und Abstandshalter in Version 0.2.0 implementieren`
 - **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
 
 ### Rückmeldungen und Freigabe
 
-- René bestätigt für `0.1.1`: Icon sichtbar, Menüposition passend, Version in Titelzeile korrekt, Kopie erfolgt und Plugin auch nach Fusion-Neustart lauffähig. Er beauftragt ausdrücklich den nächsten Schritt.
+- Der Nutzer bestätigt für `0.1.1`: Icon sichtbar, Menüposition passend, Version in Titelzeile korrekt, Kopie erfolgt und Plugin auch nach Fusion-Neustart lauffähig. Er beauftragt ausdrücklich den nächsten Schritt.
 - M1 deshalb als UI-Basis für den Übergang nach M2 freigegeben. Die detaillierte Reiter-/Auswahlfunktion wird im M2-Test weitergeprüft; dafür wird keine separate, nicht erfolgte M1-Abnahme behauptet.
 - Für den offenen Skizzenbezug beide Varianten im Dialog zur ausdrücklichen Auswahl angeboten: verknüpfte Projektion oder feste Positionen. Eine allgemeine Projektvoreinstellung ist noch nicht bestätigt; Verschieben und Löschen der Quellpunkte bleiben Gegenstand der Fusion-Abnahme.
 
@@ -352,12 +409,12 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 - **Meilenstein:** M1 – Gerüst; Dateiübernahme abgeschlossen, offene Laufzeitprüfungen bleiben bestehen.
 - **Commit-Titel:** `Verifizierte Fusion-Kopie von Version 0.1.1 und Testvorbereitung dokumentieren`
 - **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
-- **Freigabe:** René beauftragt ausdrücklich „kopiere den aktuellen Stand“. Diese Zustimmung gilt für den jetzt ausgeführten Kopiervorgang.
+- **Freigabe:** Der Nutzer beauftragt ausdrücklich „kopiere den aktuellen Stand“. Diese Zustimmung gilt für den jetzt ausgeführten Kopiervorgang.
 
 ### Kopierergebnis
 
 - Quelle: `fusion_addin/BossFormPilot/` im Repository.
-- Ziel: Unterordner `BossFormPilot` im von René bestätigten Fusion-AddIns-Verzeichnis aus `tools/fusion.local.json`.
+- Ziel: Unterordner `BossFormPilot` im vom Nutzer bestätigten Fusion-AddIns-Verzeichnis aus `tools/fusion.local.json`.
 - `tools/copy_to_fusion.cjs` nach der Freigabe ausgeführt und dessen `JA`-Nachfrage auf Grundlage dieses konkreten Auftrags beantwortet.
 - **29 Dateien erfolgreich kopiert.** Gleichnamige Dateien überschrieben, zusätzliche Zieldateien nicht gelöscht; Python-Caches und `.vscode` ausgelassen.
 - Alle 29 Zieldateien nach der Kopie per SHA-256 mit der Quelle verglichen: vollständig identisch. Das installierte Manifest enthält Version `0.1.1`.
@@ -378,11 +435,11 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 
 ## 2026-12-01 – M1-03 bestanden
 
-- **Projektversion:** `0.1.1` unverändert; die Version des von René getesteten installierten Stands wurde nicht erneut genannt.
+- **Projektversion:** `0.1.1` unverändert; die Version des vom Nutzer getesteten installierten Stands wurde nicht erneut genannt.
 - **Meilenstein:** M1 – Gerüst; weitere Abnahmen offen.
 - **Commit-Titel:** `Bestandenen Fusion-Test M1-03 dokumentieren`
 - **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
-- **Rückmeldung:** René meldet „M1-03 auch ok“. Öffnen, Schließen/Abbrechen und erneutes Öffnen des Dialogs damit als bestanden erfasst.
+- **Rückmeldung:** Der Nutzer meldet „M1-03 auch ok“. Öffnen, Schließen/Abbrechen und erneutes Öffnen des Dialogs damit als bestanden erfasst.
 - **Änderungen:** Prüfplan, Roadmap und README auf den bestätigten Teststand aktualisiert. Keine Änderung am Plugin-Code oder an der Projektversion.
 - **Offen:** Vollständige Abnahme von M1-02 (Reiter/Auswahlfelder), M1-05 (Icon) und M1-06 (Titelzeile). Fusion- und Windows-Version sind noch nicht mitgeteilt.
 - **Kopierstatus:** Die Rückmeldung ist keine Freigabe zum Kopieren. Der echte Kopiervorgang von Version `0.1.1` bleibt bis zur ausdrücklichen Zustimmung ausstehend; keine Dateien in der Fusion-Installation geändert.
@@ -396,9 +453,9 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 
 ### Rückmeldungen und Entscheidungen
 
-- René bestätigt, dass BossFormPilot nun unter Volumenkörper erreichbar ist. Dies als bestätigte Menüerreichbarkeit erfasst; beide Dialogreiter und Auswahlfelder sind damit noch nicht vollständig abgenommen.
-- René fordert ein Werkzeug unter `tools/`, das den Plugin-Inhalt in den Fusion-Plugin-Ordner kopiert. Vor jedem Kopiervorgang muss ausdrücklich nach Zustimmung gefragt werden.
-- Bei Projektstart ist der Fusion-Zielordner zu erfragen, wenn er nicht sicher bekannt ist. René hat seinen vollständigen übergeordneten AddIns-Pfad angegeben; dieser ist lokal in `tools/fusion.local.json` gespeichert und von Git ausgeschlossen.
+- Der Nutzer bestätigt, dass BossFormPilot nun unter Volumenkörper erreichbar ist. Dies als bestätigte Menüerreichbarkeit erfasst; beide Dialogreiter und Auswahlfelder sind damit noch nicht vollständig abgenommen.
+- Der Nutzer fordert ein Werkzeug unter `tools/`, das den Plugin-Inhalt in den Fusion-Plugin-Ordner kopiert. Vor jedem Kopiervorgang muss ausdrücklich nach Zustimmung gefragt werden.
+- Bei Projektstart ist der Fusion-Zielordner zu erfragen, wenn er nicht sicher bekannt ist. Der Nutzer hat seinen vollständigen übergeordneten AddIns-Pfad angegeben; dieser ist lokal in `tools/fusion.local.json` gespeichert und von Git ausgeschlossen.
 
 ### Änderungen
 
@@ -420,7 +477,7 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 
 ### Kopierstatus und nächste Prüfung
 
-- **Die echte Kopie wurde noch nicht ausgeführt.** Vor dem schreibenden Skriptlauf sind Renés konkrete Zustimmung und das Stoppen des Add-ins erforderlich.
+- **Die echte Kopie wurde noch nicht ausgeführt.** Vor dem schreibenden Skriptlauf sind eine konkrete Zustimmung und das Stoppen des Add-ins erforderlich.
 - Nach einer freigegebenen Kopie Zielversion und Ergebnis dokumentieren, Add-in erneut starten und die offenen Dialog-, Icon- und Titelprüfungen ausführen.
 
 ## 2026-12-01 – Menüwahl und Versionsanzeige präzisiert
@@ -432,9 +489,9 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 
 ### Rückmeldungen und Entscheidungen
 
-- René bestätigt M1-04 für die bisherige Versionsanzeige. Diese Abnahme bleibt dokumentiert. Gewünschte Änderung: Version in die Titelzeile verschieben und das Versionsfeld im Dialoginhalt entfernen. Dafür ist M1-06 als Nachtest ergänzt.
-- René meldet M1-02 als nicht funktionierend: Der Befehl erscheint bisher nur unter „Dienstprogramme/Zusatzmodule“.
-- Auf ausdrückliche Nachfrage wählt René **Volumenkörper → Erstellen** als Menüort und bestätigt das **aktuelle türkisfarbene Aufsatzsymbol** als Icon.
+- Der Nutzer bestätigt M1-04 für die bisherige Versionsanzeige. Diese Abnahme bleibt dokumentiert. Gewünschte Änderung: Version in die Titelzeile verschieben und das Versionsfeld im Dialoginhalt entfernen. Dafür ist M1-06 als Nachtest ergänzt.
+- Der Nutzer meldet M1-02 als nicht funktionierend: Der Befehl erscheint bisher nur unter „Dienstprogramme/Zusatzmodule“.
+- Auf ausdrückliche Nachfrage wählt der Nutzer **Volumenkörper → Erstellen** als Menüort und bestätigt das **aktuelle türkisfarbene Aufsatzsymbol** als Icon.
 
 ### Änderungen
 
@@ -442,7 +499,7 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 - Beim Start und Stop werden eigene Einträge sowohl am neuen als auch am bisherigen Menüort entfernt, um veraltete oder doppelte Einträge beim Wechsel zu vermeiden.
 - Aus `version.py` abgeleiteten Befehlsnamen „BossFormPilot – Version 0.1.0“ für die Dialog-Titelzeile registriert; das Eingabefeld `version_info` entfernt. Die tatsächliche Anzeige ist in Fusion zu bestätigen.
 - Beide Arbeitsanleitungen um verbindliche Abfragen für Menüort und konkretes Icon vor der Umsetzung sowie deren Bestätigung bei der Installationsprüfung ergänzt. Die Versionsanzeige in der Titelzeile gilt ebenfalls für zukünftige Projekte.
-- Diese allgemeinen Vorgaben zusätzlich in `C:/Users/Rene/.codex/AGENTS.md` hinterlegt, wie vom Nutzer für zukünftige Projekte gewünscht. Die BossFormPilot-spezifische Menü- und Icon-Auswahl wird nicht als pauschaler Standard auf andere Projekte übertragen.
+- Diese allgemeinen Vorgaben zusätzlich in `<Codex-Konfiguration>/AGENTS.md` hinterlegt, wie vom Nutzer für zukünftige Projekte gewünscht. Die BossFormPilot-spezifische Menü- und Icon-Auswahl wird nicht als pauschaler Standard auf andere Projekte übertragen.
 - README, Roadmap und Prüfplan aktualisiert; historische Abnahmen von neuen Nachtests getrennt dokumentiert.
 
 ### Ausgeführte Checks
@@ -469,7 +526,7 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 
 ### Rückmeldung und Änderungen
 
-- René meldet: „M1-01 funktioniert“, sieht aber noch das Fusion-Standardsymbol. M1-01 im Prüfplan als bestanden erfasst. Fusion- und Windows-Version wurden noch nicht mitgeteilt.
+- Der Nutzer meldet: „M1-01 funktioniert“, sieht aber noch das Fusion-Standardsymbol. M1-01 im Prüfplan als bestanden erfasst. Fusion- und Windows-Version wurden noch nicht mitgeteilt.
 - Ursache im Repository: Die korrekt referenzierten Icon-Dateien stammen aus dem Template und zeigen dessen Standardsymbol; ein eigenes Projekt-Icon war noch nicht vorhanden.
 - Eine einfache Vektorvorlage für einen türkisfarbenen Aufsatz mit Bohrung unter `images/BossFormPilot.svg` angelegt. Sie dient als technisches Projektsymbol, bis gegebenenfalls ein freigegebenes Markensignet vorliegt.
 - Mit `tools/build_icons.cjs` daraus Toolbar-Dateien `16x16.svg` und `32x32.svg` sowie `BossFormPilot.svg` für die Add-in-Übersicht erzeugt. Eigener Ressourcen-Unterordner verhindert eine Vermischung mit den alten Template-PNGs.
@@ -492,7 +549,7 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 
 ## 2026-12-01 – Projektstruktur und Dialoggerüst für Version 0.1.0
 
-- **Version:** `0.1.0`, von René mit dem Auftrag zur Umsetzung des vorgeschlagenen Vorgehens bestätigt.
+- **Version:** `0.1.0`, vom Nutzer mit dem Auftrag zur Umsetzung des vorgeschlagenen Vorgehens bestätigt.
 - **Meilenstein:** M1 – Gerüst; im Repository implementiert, manuelle Fusion-Abnahme noch offen.
 - **Commit-Titel:** `Projektstruktur und Fusion-Dialoggerüst für Version 0.1.0 vorbereiten`
 - **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
@@ -506,7 +563,7 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 - Roadmap mit fünf Meilensteinen, Abnahmekriterien und offenen Entscheidungen erstellt.
 - Manuellen Fusion-Prüfplan mit nachvollziehbaren Prüffällen vorbereitet; alle Fusion-Tests stehen aus.
 - Node.js-Werkzeug zum Versionsabgleich von README, Roadmap und Prüfplan ohne externe Pakete angelegt. PowerShell-Skripte sind lokal durch die Ausführungsrichtlinie gesperrt; die Systemrichtlinie wurde nicht verändert.
-- Das während der Vorbereitung von René eingefügte Fusion-Template geprüft und als Grundlage erhalten. Die Palette-Beispiele bleiben im Quellcode, werden aber nicht registriert.
+- Das während der Vorbereitung vom Nutzer eingefügte Fusion-Template geprüft und als Grundlage erhalten. Die Palette-Beispiele bleiben im Quellcode, werden aber nicht registriert.
 - Den Befehl „BossFormPilot“ mit erneut ausführbarer Registrierung und Entfernung des eigenen Toolbar-Eintrags vorbereitet.
 - Deutsche Dialogreiter, Positionsauswahl, optionalen Zielkörper und Versionsanzeige aus `version.py` implementiert. Der Dialog ist über „Schließen“ beendbar und erzeugt noch keine Geometrie.
 - Manifest auf die bestätigte Projektversion abgeglichen und in die Versionsprüfung aufgenommen.
@@ -524,6 +581,6 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Neueste Einträge s
 
 ### Offene Arbeiten und nächster Fusion-Test
 
-- René kopiert den vollständigen aktuellen Ordner `fusion_addin/BossFormPilot/` zur Prüfung in seine Fusion-Installation.
+- Der Nutzer kopiert den vollständigen aktuellen Ordner `fusion_addin/BossFormPilot/` zur Prüfung in seine Fusion-Installation.
 - Zuerst M1-01 bis M1-04 aus `tests/MANUELLE_TESTS.md` in Fusion ausführen und Testumgebung sowie Ergebnisse dokumentieren.
 - Fusion-Funktionstests sind noch nicht ausgeführt. M1 bleibt bis zur manuellen Abnahme offen; die tatsächlich laufende Fusion-Version und das Betriebssystem sind im Testprotokoll zu ergänzen.

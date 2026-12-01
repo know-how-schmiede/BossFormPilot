@@ -36,6 +36,8 @@ Lege zu Projektbeginn folgende Ordner im Stammverzeichnis des Git-Repositorys an
 
 ## Timeline und Commit-Titel
 
+Dokumentation ohne Personennamen und personalisierte Rechnerpfade führen. Rückmeldungen, Tests und Freigaben neutral mit Datum und tatsächlichem Versionsstand dokumentieren. Lokale Zielpfade in der ausgeschlossenen Projektkonfiguration speichern; in der Dokumentation neutrale Platzhalter verwenden.
+
 Die neuesten Einträge stehen in `docu/timeline.md` immer direkt unter dem Dateikopf. Neue Einträge oben einfügen; bei gleichem Datum steht der zuletzt entstandene Eintrag zuerst. Vorhandene historische Inhalte und Versionsangaben erhalten.
 
 - Dokumentiere Änderungen fortlaufend in `docu/timeline.md`, einschließlich Änderungen innerhalb eines Meilensteins und Änderungen an der Dokumentation.

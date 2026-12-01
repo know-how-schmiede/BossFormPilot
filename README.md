@@ -8,13 +8,19 @@ BossFormPilot ist ein Python-Add-in für Autodesk Fusion der Know-How-Schmiede. 
 
 ## Aktueller Stand
 
-René hat die M1-Basis für den nächsten Schritt freigegeben: Icon, Menüplatzierung unter **Volumenkörper → Erstellen**, Versionsanzeige und Funktion nach Fusion-Neustart sind bestätigt. Version `0.2.0` wurde für M2 „Grundgeometrie“ ausdrücklich bestätigt.
+Die M1-Basis ist für den nächsten Schritt freigegeben: Icon, Menüplatzierung unter **Volumenkörper → Erstellen**, Versionsanzeige und Funktion nach Fusion-Neustart sind bestätigt. Version `0.2.0` wurde für M2 „Grundgeometrie“ ausdrücklich bestätigt.
 
 M2 enthält Einzel- und Mehrfachpositionen, zylindrische und konische Aufsätze, Sackloch, Durchgang durch den Aufsatz, Durchgang einschließlich Zielkörper und Einschmelzsitz. Ohne Zielkörper entstehen eigene Körper; mit Zielkörper werden sie verbunden. Einheiten, Maße und Auswahl werden geprüft; Geometrie entsteht erst mit **Erstellen**. Bei Fehlern fordert der Befehl den Abbruch seiner gesamten Fusion-Transaktion an. Das tatsächliche Geometrie-, Rückgängig- und Fehlerverhalten ist noch nicht in Fusion abgenommen.
 
-64 automatisierte Python-Tests sind bestanden. Einzel-/Mehrpunkterstellung, konische Aufsätze, Referenz-Sackloch und korrigierter Grundkörper-Durchgang sind bestätigt. René bestätigt jetzt auch den Einschmelzsitz mit tieferem Schraubenfreiraum im installierten Stand `0.2.1`. Projektversion **0.2.2** erlaubt mit Zielkörper bei Sackloch und Einschmelzsitz eine Bohrungstiefe über die Aufsatzhöhe hinaus; der Dialog warnt dabei vor dem Schnitt in den Zielkörper und einer möglichen Durchbohrung. Diese neue Version ist noch nicht kopiert oder in Fusion abgenommen. Weitere M2-Prüfungen bleiben offen.
+64 automatisierte Python-Tests sind bestanden. Einzel-/Mehrpunkterstellung, konische Aufsätze, Referenz-Sackloch und korrigierter Grundkörper-Durchgang sind bestätigt. Auch der Einschmelzsitz mit tieferem Schraubenfreiraum ist im Stand `0.2.1` bestätigt. Projektversion **0.2.2** erlaubt mit Zielkörper bei Sackloch und Einschmelzsitz eine Bohrungstiefe über die Aufsatzhöhe hinaus; der Dialog warnt dabei vor dem Schnitt in den Zielkörper und einer möglichen Durchbohrung. Version `0.2.2` wurde nach ausdrücklicher Freigabe nach Fusion kopiert; alle 31 Dateien sind per SHA-256 geprüft. Der benannte Nachtest ist mit „alles ok“ bestätigt: Bohrung in den Zielkörper, Warnung, Sperre ohne Ziel sowie Icon, Menüort und Titelversion 0.2.2. Weitere M2-Prüfungen bleiben offen.
 
-Der Grundkörper-Durchgang ist nach der letzten Korrektur von René auch für **konische Aufsätze** bestätigt.
+Der Grundkörper-Durchgang ist nach der letzten Korrektur auch für **konische Aufsätze** bestätigt.
+
+Auch die Erstellung aus **komplexen zusammenhängenden Linienzügen** ist unter `0.2.2` erfolgreich getestet.
+
+![Komplexer Linienzug mit vorhandenen Aufsätzen und geöffnetem BossFormPilot-Dialog in Version 0.2.2](images/09-komplexe-linienzuege-dialog-0.2.2.png)
+
+Der Screenshot zeigt das vorhandene Modell und den neu geöffneten Dialog. Für eine weitere Erstellung sind Positionen und Skizzenbezug noch zu wählen; die ausführliche Beschreibung steht in der [Bedienung in Bildern](docu/SCREENSHOTS.md).
 
 ## Kurzanleitung
 
@@ -31,7 +37,7 @@ BossFormPilot ist unter **Volumenkörper → Erstellen** am türkisfarbenen Aufs
 
 Bei **Sitz für Einschmelzgewindeeinsatz** bleiben Bohrungsdurchmesser und Bohrungstiefe für die Schraube erhalten. Zusätzlich erscheinen **Einschmelzdurchmesser** und **Einschmelztiefe**. Der größere Sitz ist kürzer als die kleinere Schraubenbohrung darunter. Beide Tiefen werden ab der Aufsatzoberseite gemessen. Ohne Zielkörper endet die Bohrung innerhalb des Aufsatzes; mit Ziel darf sie tiefer reichen. Die Warnung im Dialog zeigt die Eindringtiefe unterhalb der Aufsatzbasis und sperrt Erstellen nicht. Auch Sackloch unterstützt diese tiefere Bohrung mit Zielkörper.
 
-Beispielwerte: Aufsatzhöhe 8 mm, Sitz Ø 5 mm und 4 mm tief, Schraubenbohrung Ø 3,2 mm und insgesamt 6 mm tief ergibt 2 mm Freiraum unter dem Sitz und 2 mm Boden. Mit Zielkörper und 10 mm Gesamtbohrungstiefe reicht die kleinere Bohrung stattdessen 2 mm in den Zielkörper. Der größere Sitz bleibt im Aufsatz. Der Schnitt kann bei dünnem Zielkörper durch diesen hindurchreichen; die Bohrungstiefe wird nicht automatisch auf dessen Dicke begrenzt. Werte an den Einsatz anpassen. Alle vier Maße sind für Vorlagen in M4 vorgesehen. Der bisherige Sitz in `0.2.1` ist von René bestätigt; die zusätzliche Tiefenfreigabe in `0.2.2` benötigt eine neue Kopierfreigabe und einen Fusion-Nachtest.
+Beispielwerte: Aufsatzhöhe 8 mm, Sitz Ø 5 mm und 4 mm tief, Schraubenbohrung Ø 3,2 mm und insgesamt 6 mm tief ergibt 2 mm Freiraum unter dem Sitz und 2 mm Boden. Mit Zielkörper und 10 mm Gesamtbohrungstiefe reicht die kleinere Bohrung stattdessen 2 mm in den Zielkörper. Der größere Sitz bleibt im Aufsatz. Der Schnitt kann bei dünnem Zielkörper durch diesen hindurchreichen; die Bohrungstiefe wird nicht automatisch auf dessen Dicke begrenzt. Werte an den Einsatz anpassen. Alle vier Maße sind für Vorlagen in M4 vorgesehen. Der bisherige Sitz in `0.2.1` ist bestätigt; die zusätzliche Tiefenfreigabe in `0.2.2` ist nach Freigabe kopiert und im benannten Referenzfall bestätigt.
 
 Die [Bedienung in Bildern](docu/SCREENSHOTS.md) zeigt den vollständigen Ablauf mit Dialog, Positions- und Zielkörperauswahl, Bohrungsart und einem konischen Beispiel mit 30° Flankenwinkel.
 
@@ -61,7 +67,7 @@ Das Skript zeigt Quelle, Ziel und Version an und verlangt `JA`. Ohne diese Best�
 
 Bevor Codex zu einem Fusion-Test auffordert, fragt Codex zuerst, ob der aktuelle Stand kopiert werden soll. Eine gerade mit Freigabe ausgeführte und geprüfte Kopie desselben unveränderten Stands gilt dabei als bereits erledigte Vorbereitung.
 
-Alternativ zur lokalen Konfiguration kann der vom Nutzer bestätigte Pfad explizit mit `--fusion-addins-dir "<vollständiger AddIns-Ordner>"` angegeben werden. Der Zielpfad wird nicht automatisch aus einem Standardverzeichnis erraten.
+Alternativ zur lokalen Konfiguration kann der bestätigte Pfad explizit mit `--fusion-addins-dir "<vollständiger AddIns-Ordner>"` angegeben werden. Der Zielpfad wird nicht automatisch aus einem Standardverzeichnis erraten.
 
 ## Repository-Struktur
 
@@ -77,7 +83,7 @@ Alternativ zur lokalen Konfiguration kann der vom Nutzer bestätigte Pfad expliz
 
 ## Version und Prüfungen
 
-Die zentrale Versionsnummer steht in [`version.py`](fusion_addin/BossFormPilot/version.py). Bei einem neuen Roadmap-Meilenstein schlägt Codex eine Version vor; René bestätigt sie vor der Übernahme. Innerhalb eines Meilensteins gibt René die Version an. Dokumentation, Plugin und Paketierung verwenden diesen Stand.
+Die zentrale Versionsnummer steht in [`version.py`](fusion_addin/BossFormPilot/version.py). Bei einem neuen Roadmap-Meilenstein schlägt Codex eine Version vor; die Freigabe erfolgt vor der Übernahme. Innerhalb eines Meilensteins wird die Version ausdrücklich vorgegeben. Dokumentation, Plugin und Paketierung verwenden diesen Stand.
 
 Die Versionsangaben in den aktuellen Projektdokumenten einschließlich der Bildanleitung lassen sich mit dem vorhandenen Node.js vom Repo-Stamm aus prüfen:
 
