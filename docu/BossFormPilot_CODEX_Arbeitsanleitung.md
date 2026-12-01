@@ -1,6 +1,6 @@
 # BossFormPilot – Projektbeschreibung und Arbeitsauftrag für Codex
 
-Projektversion: `0.2.0`
+Projektversion: `0.2.1`
 
 ## Ziel
 
@@ -96,11 +96,13 @@ Der Winkel wird zur Aufsatzachse gemessen. Der errechnete Fußdurchmesser ist im
 | Sackloch | Durchmesser und Tiefe ab der Oberseite. Die Tiefe liegt unter der Aufsatzhöhe. |
 | Durchgang durch den Aufsatz | Durchmesser. Die Bohrung reicht bis zur Aufsatzbasis. Ein verbundener Grundkörper wird in diesem Modus nicht zusätzlich geschnitten. |
 | Durchgang durch Aufsatz und Grundkörper | Durchmesser. Erfordert einen Zielkörper. Die Bohrung schneidet den Aufsatz und den gewählten Grundkörper in Achsrichtung. |
-| Sitz für Einschmelzgewindeeinsatz | Sitzdurchmesser und Sitztiefe ab Oberseite, inklusive vorgesehenem Freiraum. Die Maße kommen aus dem Datenblatt oder einem Probedruck. Modelliert wird ein zylindrischer Sitz. |
+| Sitz für Einschmelzgewindeeinsatz | Vier getrennte Maße: Bohrungsdurchmesser und gesamte Bohrungstiefe für die Schraube sowie Einschmelzdurchmesser und Einschmelztiefe für den größeren Einsatzsitz. Beide Tiefen ab Aufsatzoberseite. Unter dem Sitz bleibt eine kleinere, tiefere Bohrung als Schraubenfreiraum. |
 
 Die Bohrung muss an der Öffnung Material um sich behalten. Beim Kegelstumpf ist der obere Außendurchmesser dafür maßgebend. Beim beabsichtigten Schnitt durch den Grundkörper prüfen, dass andere Körper unangetastet bleiben.
 
-Beim Durchgang durch Aufsatz und Grundkörper alle Aufsätze zuerst mit dem gewählten Ziel verbinden. Die Bohrprofile vorher an den noch unveränderten Aufsatzoberseiten anlegen; anschließend ausschließlich den verbundenen Ergebniskörper durchgehend schneiden. Nach jedem Schnitt den aktuellen Ergebniskörper weiterverwenden und prüfen, dass sein Volumen abnimmt. Ohne Materialabtrag oder bei mehreren Ergebniskörpern die gesamte Befehlstransaktion mit Positionsangabe abbrechen. Bei Sackloch, Aufsatz-Durchgang und Einschmelzsitz bleibt die Reihenfolge Bohrung im Aufsatz, anschließend optionales Verbinden bestehen. Der angepasste Grundkörper-Durchgang ist in Fusion noch nachzuprüfen.
+Im Einschmelzmodus werden die beiden zusätzlichen Sitzfelder eingeblendet. Es gilt **0 < Bohrungsdurchmesser < Einschmelzdurchmesser < oberer Außendurchmesser** und **0 < Einschmelztiefe < Bohrungstiefe < Aufsatzhöhe**. Die Bohrungstiefe ist die Gesamttiefe ab Oberseite, kein Zusatz zur Sitztiefe. Beispiel bei 8 mm Aufsatzhöhe: Sitz Ø 5 × 4 mm, Schraubenbohrung Ø 3,2 × 6 mm; daraus folgen 2 mm Schraubenfreiraum unter dem Sitz und 2 mm Boden. Dies sind anpassbare Beispielwerte, keine Maße für einen bestimmten Gewindeeinsatz. Sitzmaße nach Datenblatt beziehungsweise Probedruck wählen. Beide Schnitte bleiben auf den Aufsatz begrenzt und werden vor einer optionalen Verbindung mit dem Zielkörper erzeugt. Moduswechsel erhält die Werte; ausgeblendete Sitzfelder blockieren andere Bohrungsarten nicht. Fusion-Abnahme dieser Erweiterung steht aus.
+
+Beim Durchgang durch Aufsatz und Grundkörper alle Aufsätze zuerst mit dem gewählten Ziel verbinden. Die Bohrprofile vorher an den noch unveränderten Aufsatzoberseiten anlegen; anschließend ausschließlich den verbundenen Ergebniskörper durchgehend schneiden. Dafür `ToEntityExtentDefinition` mit diesem Körper und `isMinimumSolution = False` verwenden: parametrisches Ende an der fernen Körperseite statt `ThroughAllExtentDefinition`. Die gewählte Richtung beibehalten, keine feste Ersatzlänge oder ungewählten Körper einbeziehen. Nach jedem Schnitt den aktuellen Ergebniskörper weiterverwenden und prüfen, dass sein Volumen abnimmt. Ohne Materialabtrag oder bei mehreren Ergebniskörpern die gesamte Befehlstransaktion mit Positionsangabe abbrechen; ohne Materialabtrag zusätzlich die Volumenwerte in mm³ und den Fusion-Hinweis melden. Bei Sackloch, Aufsatz-Durchgang und Einschmelzsitz bleibt die Reihenfolge Bohrung im Aufsatz, anschließend optionales Verbinden bestehen. Die weitere Anpassung wurde nach erneuter Freigabe kopiert und die Dateiübernahme geprüft. René bestätigt am 2026-12-01 den zuvor fehlgeschlagenen Grundkörper-Durchgang mit „funktioniert jetzt“. Weitere Varianten und die Begrenzung auf den gewählten Körper bleiben Teil der restlichen M2-Abnahme.
 
 ### Fußübergang
 
@@ -123,6 +125,8 @@ Im Reiter **Vorlagen verwalten** kann der Nutzer Einträge ansehen, umbenennen, 
 
 Vorlagen enthalten Aufsatzform, Maße, Winkel, Bohrungsart, Bohrungs- beziehungsweise Sitzmaße sowie Art und Maß des Fußübergangs. Skizzenpositionen und Zielkörper werden im jeweiligen Fusion-Modell gewählt. Die Bibliothek soll pro Nutzer und modellübergreifend verfügbar sein. Als technische Lösung ist eine lokale JSON-Datei mit Schema-Version im Benutzerprofil vorgesehen. Maße werden darin mit eindeutiger Einheit gespeichert. Schreibvorgänge atomar ausführen und für nicht lesbare Daten eine verständliche Meldung anzeigen. Das Speichern einer Vorlage ist ein eigener Vorgang und kann unabhängig von der Geometrieerstellung erfolgen.
 
+Für Einschmelzgewindeeinsätze in M4 alle vier Maße unabhängig speichern und laden: `bore_diameter_mm`, `depth_mm`, `insert_diameter_mm`, `insert_depth_mm`. Diese stehen bereits als eigene Parameter mit Einheit Millimeter im Modell. Die zwei Schnittstufen werden daraus abgeleitet. Die tatsächliche Vorlagenbibliothek ist damit noch nicht implementiert; beim späteren Laden alle vier Dialogwerte gemeinsam übernehmen und danach vollständig validieren.
+
 ## Reihenfolge der Entwicklung
 
 1. **Gerüst:** Add-in starten und stoppen, Befehl im Arbeitsbereich Volumenkörper registrieren, Reiter und Auswahlfelder anlegen.
@@ -141,7 +145,7 @@ Vor API-Entscheidungen die Autodesk-Dokumentation und die lokal installierten Py
 | Zylinder 10 × 8 mm, Sackloch Ø 3,2 × 6 mm | Im Schnitt bleiben 2 mm Boden. Richtungswechsel funktioniert auf einer anders orientierten Ebene. |
 | Kegelstumpf 8 mm hoch, oben Ø 10 mm, 30° | Fußdurchmesser rund 19,24 mm. Alle vier Winkel sind auswählbar. |
 | Durchgang in einer Konstruktion mit Zielkörper und benachbartem Körper | Durchgang nur durch Aufsatz beziehungsweise durch Aufsatz plus Zielkörper, je nach Auswahl. Der benachbarte Körper bleibt erhalten. |
-| Einschmelzsitz | Benutzerdefinierter Sitzdurchmesser und benutzerdefinierte Tiefe sind im Schnitt messbar. |
+| Einschmelzsitz | Eigenständige Sitzmaße und tiefere Schraubenbohrung sind im Schnitt messbar; beide Tiefen ab Oberseite, Schraubenfreiraum und Boden bleiben erhalten. |
 | Fußfase und Verrundung | Übergang sitzt am Fuß. Aufsatzoberseite und Bohrungsöffnung behalten ihre Form. Nicht machbare Geometrie hinterlässt keine Teiländerungen. |
 | Vorschau und Abbruch | Änderungen sind beim Eingeben sichtbar. Nach Abbruch bleiben weder Vorschaugrafik noch neu erzeugte Features zurück. |
 | Vorlage speichern und wieder laden | Namensfenster, Abbruch, Namenskollision und Verwaltung funktionieren. Gespeicherte Maße sind nach Fusion-Neustart und in einer anderen Datei verfügbar. |

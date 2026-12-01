@@ -41,7 +41,9 @@ class GeometryTests(unittest.TestCase):
         fusion.FeatureOperations = NS(NewBodyFeatureOperation='new', CutFeatureOperation='cut', JoinFeatureOperation='join')
         fusion.FeatureHealthStates = NS(ErrorFeatureHealthState='error')
         fusion.DistanceExtentDefinition = NS(create=lambda value: ('distance', value))
-        fusion.ThroughAllExtentDefinition = NS(create=lambda: ('through_all',))
+        fusion.ToEntityExtentDefinition = NS(create=lambda body, chained: NS(
+            entity=body, isChained=chained, isMinimumSolution=True
+        ))
         adsk = ModuleType('adsk')
         adsk.core, adsk.fusion = core, fusion
         self.modules = patch.dict(sys.modules, {
@@ -208,13 +210,88 @@ class GeometryTests(unittest.TestCase):
                         self.engine, '_circle_sketch', return_value=circle_sketch
                     ), patch.object(
                         self.engine, '_direction', return_value=1
-                    ), patch.object(self.engine, '_extrude', side_effect=[extrusion, cut]) as extrude:
+                    ), patch.object(self.engine, '_extrude', side_effect=[extrusion] + [cut] * (2 if mode == 'insert' else 1)) as extrude:
                         self.assertEqual(self.engine.create_bosses(selection, params, True), 1)
                     expected = [joined] if mode == 'through_all' else [boss]
                     self.assertEqual(extrude.call_args_list[1].kwargs['participants'], expected)
                     if mode == 'through_all':
                         self.assertIsNone(extrude.call_args_list[1].args[5])
                     self.assertEqual(combine.add.call_count, int(with_target))
+
+    def test_insert_cuts_seat_then_deeper_clearance_at_both_line_endpoints_before_join(self):
+        for shape in self.model.SHAPES:
+            for reverse in (False, True):
+                for with_target in (False, True):
+                    with self.subTest(shape=shape, reverse=reverse, target=with_target):
+                        first, second = self.point(0, 0), self.point(2, 0)
+                        line = NS(kind='line', nativeObject=None, startSketchPoint=first, endSketchPoint=second)
+                        target = self.body() if with_target else None
+                        selection = self.engine.prepare_selection(self.design, [line], target)
+                        events = []
+                        bosses = [self.body(), self.body()]
+                        bases = [NS(bodies=Collection([body]), endFaces=Collection([f'top-{i}']))
+                                 for i, body in enumerate(bosses)]
+                        combine = Mock()
+                        combine.add.side_effect = lambda _: (
+                            events.append('join') or NS(healthState='ok', bodies=Collection([target]))
+                        )
+                        selection.component = NS(features=NS(combineFeatures=combine))
+                        params = self.model.BossParameters(shape=shape, bore_mode='insert', reverse=reverse)
+                        count_new = 0
+
+                        def extrude(*args, **kwargs):
+                            nonlocal count_new
+                            events.append(args[2])
+                            if args[2] == 'new':
+                                count_new += 1
+                                return bases[count_new - 1]
+                            return NS(healthState='ok')
+
+                        with patch.object(self.engine, '_reference_plane', return_value='base'), patch.object(
+                            self.engine, '_circle_sketch', return_value=NS()
+                        ) as circle, patch.object(self.engine, '_direction', return_value=-1 if reverse else 1), patch.object(
+                            self.engine, '_extrude', side_effect=extrude
+                        ) as cuts:
+                            self.assertEqual(self.engine.create_bosses(selection, params, True), 2)
+                        self.assertEqual(events, ['new', 'new', 'cut', 'cut', 'cut', 'cut'] + ['join'] * (2 if with_target else 0))
+                        self.assertEqual([call.args[3] for call in circle.call_args_list[2:]], [5, 3.2, 5, 3.2])
+                        self.assertEqual([call.args[5] for call in cuts.call_args_list[2:]], [4, 6, 4, 6])
+                        for index, call in enumerate(cuts.call_args_list[2:]):
+                            self.assertIs(call.kwargs['participants'][0], bosses[index // 2])
+                            self.assertEqual(len(call.kwargs['participants']), 1)
+                            self.assertEqual(call.args[3], -1 if reverse else 1)
+
+    def test_base_through_cut_ends_on_far_body_side_in_both_directions(self):
+        for direction in (1, -1):
+            with self.subTest(direction=direction):
+                definition = Mock()
+                definition.setOneSideExtent.return_value = True
+                feature = NS(healthState='ok')
+                extrudes = Mock()
+                extrudes.createInput.return_value = definition
+                extrudes.add.return_value = feature
+                component = NS(features=NS(extrudeFeatures=extrudes))
+                sketch = NS(profiles=Collection(['profile']), isVisible=True)
+                target = self.body()
+                self.engine._extrude(component, sketch, 'cut', direction, 'Durchgang', participants=[target])
+                extent, actual_direction, taper = definition.setOneSideExtent.call_args.args
+                self.assertIs(extent.entity, target)
+                self.assertFalse(extent.isMinimumSolution)
+                self.assertFalse(extent.isChained)
+                self.assertEqual(actual_direction, direction)
+                self.assertEqual(taper, 0)
+                self.assertEqual(definition.participantBodies, [target])
+                extrudes.add.assert_called_once_with(definition)
+
+    def test_base_through_cut_rejects_missing_or_multiple_participants(self):
+        for participants in (None, [], [self.body(), self.body()]):
+            with self.subTest(participants=participants):
+                extrudes = Mock()
+                component = NS(features=NS(extrudeFeatures=extrudes))
+                sketch = NS(profiles=Collection(['profile']), isVisible=True)
+                with self.assertRaisesRegex(ValueError, 'genau einen verbundenen Schnittkörper'):
+                    self.engine._extrude(component, sketch, 'cut', -1, 'Durchgang', participants=participants)
+                extrudes.add.assert_not_called()
 
     def run_line_through_all(self, shape='cylinder', reverse=False, linked=True,
                              volumes=(21, 20), split_at=None, duplicate=False):
@@ -253,7 +330,7 @@ class GeometryTests(unittest.TestCase):
             index = len([event for event in events if event[0] == 'cut'])
             events.append(('cut', index))
             bodies = [results[index]] if split_at != index else [results[index], NS(volume=1)]
-            return NS(healthState='ok', bodies=Collection(bodies))
+            return NS(healthState='ok', bodies=Collection(bodies), errorOrWarningMessage='')
 
         def circle(*args):
             events.append(('profile', args[1]))
@@ -296,7 +373,7 @@ class GeometryTests(unittest.TestCase):
         self.assertEqual(len([event for event in case.events if event[0] == 'cut']), 2)
 
     def test_through_all_without_material_removal_fails_at_first_position(self):
-        with self.assertRaisesRegex(ValueError, 'Position 1:.*kein Material'):
+        with self.assertRaisesRegex(ValueError, 'Position 1:.*kein Material.*vorher: 22000 mm³; nachher: 22000 mm³'):
             self.run_line_through_all(volumes=(22, 20))
 
     def test_through_all_without_material_removal_fails_at_second_position(self):

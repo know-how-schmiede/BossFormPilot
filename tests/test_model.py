@@ -1,4 +1,6 @@
 import importlib.util
+from dataclasses import asdict
+import json
 import math
 from pathlib import Path
 import sys
@@ -55,6 +57,39 @@ class ModelTests(unittest.TestCase):
         p = model.BossParameters(bore_mode='through_boss', depth_mm=float('nan'))
         p.validate()
         self.assertEqual(p.cut_depth_mm, 8)
+
+    def test_insert_has_wide_seat_and_deeper_narrow_screw_clearance(self):
+        for shape in model.SHAPES:
+            p = model.BossParameters(shape=shape, bore_mode='insert')
+            p.validate()
+            seat, clearance = p.bore_steps
+            self.assertEqual((seat.diameter_mm, seat.depth_mm), (5, 4))
+            self.assertEqual((clearance.diameter_mm, clearance.depth_mm), (3.2, 6))
+            self.assertEqual(clearance.depth_mm - seat.depth_mm, 2)
+            self.assertEqual(p.height_mm - clearance.depth_mm, 2)
+
+    def test_insert_dimensions_must_leave_wall_and_deeper_screw_space(self):
+        for diameter in (0, -1, 3.2, 2, 10, 11, float('nan'), float('inf')):
+            with self.subTest(diameter=diameter), self.assertRaises(ValueError):
+                model.BossParameters(bore_mode='insert', insert_diameter_mm=diameter).validate()
+        for depth in (0, -1, 6, 7, 8, float('nan'), float('inf')):
+            with self.subTest(depth=depth), self.assertRaises(ValueError):
+                model.BossParameters(bore_mode='insert', insert_depth_mm=depth).validate()
+
+    def test_hidden_insert_dimensions_do_not_block_other_modes(self):
+        for mode in ('blind', 'through_boss', 'through_all'):
+            p = model.BossParameters(bore_mode=mode, insert_diameter_mm=float('nan'), insert_depth_mm=-1)
+            p.validate(has_target=True)
+            self.assertEqual(len(p.bore_steps), 1)
+
+    def test_independent_insert_values_survive_parameter_json_round_trip(self):
+        p = model.BossParameters(shape='cone', height_mm=12, bore_mode='insert',
+                                 bore_diameter_mm=3.3, depth_mm=9,
+                                 insert_diameter_mm=4.8, insert_depth_mm=5.5, reverse=True)
+        restored = model.BossParameters(**json.loads(json.dumps(asdict(p))))
+        restored.validate()
+        self.assertEqual(restored, p)
+        self.assertEqual(restored.bore_steps, p.bore_steps)
 
     def test_through_all_requires_target(self):
         p = model.BossParameters(bore_mode='through_all')

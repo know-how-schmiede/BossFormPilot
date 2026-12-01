@@ -1,8 +1,10 @@
 # BossFormPilot – Bedienung in Bildern
 
-Projektversion: `0.2.0`
+Projektversion: `0.2.1`
 
 Die Aufnahmen zeigen BossFormPilot `0.2.0` in Autodesk Fusion am 2026-12-01. Voraussetzung sind ein parametrisches Design mit aktivierter Historie, eine sichtbare planare Skizze und die passende aktive Komponente. Die Übernahme des aktuellen Plugin-Stands erfolgt nach der in der [README](../README.md#lokale-kopie-nach-fusion) beschriebenen Kopierfreigabe.
+
+Die Projektversion ist inzwischen auf Nutzervorgabe `0.2.1` und nach ausdrücklicher Freigabe nach Fusion kopiert; alle 31 Dateien sind per SHA-256 geprüft. Die Bilder bleiben unveränderte Nachweise des damaligen Stands `0.2.0`; der Fusion-Nachtest der neuen Sitzgeometrie in `0.2.1` steht aus.
 
 ## 1. BossFormPilot aufrufen
 
@@ -31,7 +33,9 @@ Teststand: Die Erstellung ohne Zielkörper ist nach einer gemeldeten Dialogsperr
 | Sackloch | Bohrung ab Oberseite mit begrenzter Tiefe; die Tiefe muss kleiner als die Aufsatzhöhe sein. |
 | Durchgang durch den Aufsatz | Bohrung bis zur Aufsatzbasis; die Grundplatte wird dabei nicht zusätzlich geschnitten. |
 | Durchgang durch Aufsatz und Grundkörper | Bohrung auch durch den gewählten Zielkörper; ein Zielkörper ist erforderlich. |
-| Sitz für Einschmelzgewindeeinsatz | Zylindrischer Sitz mit eigenen Durchmesser- und Tiefenmaßen. |
+| Sitz für Einschmelzgewindeeinsatz | Größerer, kürzerer Sitz mit zusätzlichem Einschmelzdurchmesser und eigener Einschmelztiefe; darunter eine kleinere, tiefere Schraubenbohrung. Beide Tiefen ab Aufsatzoberseite. |
+
+Im aktuellen Stand `0.2.1` sind die beiden Einschmelzmaße zusätzliche Felder, die nur bei diesem Modus erscheinen. Die Bohrungstiefe bleibt die Gesamttiefe für die Schraube. Bei 8 mm Höhe, Sitz Ø 5 × 4 mm und Bohrung Ø 3,2 × 6 mm bleiben 2 mm Schraubenfreiraum unter dem Sitz und 2 mm Boden. Werte passend zum Einsatz wählen. Die älteren Screenshots zeigen diese neuen Felder noch nicht; die Erweiterung ist inzwischen nach Freigabe kopiert, der Fusion-Nachtest steht aus. Das Speichern und Laden aller vier Maße ist für M4 vorgesehen.
 
 Das Beispiel zeigt zwei eindeutige Positionen, eine gewählte Platte und **Durchgang durch Aufsatz und Grundkörper**. Höhe: 6 mm, Außendurchmesser: 10 mm, Bohrungsdurchmesser: 3,2 mm.
 
@@ -77,7 +81,7 @@ Kontrolliere die Maße im Modell. Ob eine Bohrung auch durch die Grundplatte rei
 
 Die bisherigen Nutzertests bestätigen Einzel-/Mehrpunkterstellung, konische Aufsätze und die Tiefenprüfung. M2-02 mit Referenzzylinder, Sackloch und Richtungswechsel auf schräger Ebene ist bestanden. Weitere Abnahmen, einschließlich der konischen Referenzmaße, aller Winkel, Durchgangsmodi, Rückgängig und Skizzenbindung, stehen im [manuellen Prüfplan](../tests/MANUELLE_TESTS.md).
 
-Beim Grundkörper-Durchgang mit Linienauswahl meldet René inzwischen Aufsätze ohne Bohrungen. Der Ablauf wurde auf Verbinden vor dem Durchbohren umgestellt und um eine Materialabtragsprüfung ergänzt. Diese Anpassung sowie die Dialogfreigabe ohne Zielkörper wurden nach ausdrücklicher Freigabe nach Fusion kopiert und alle 31 Dateien per SHA-256 geprüft. Der Fusion-Nachtest steht aus; die Screenshots belegen diese Korrekturen noch nicht.
+Beim Grundkörper-Durchgang mit Linienauswahl meldete René zunächst Aufsätze ohne Bohrungen, nach dem ersten Umbau einen Abbruch wegen fehlenden Materialabtrags. Die weitere Anpassung auf ein parametrisches Bohrungsende an der fernen Körperseite wurde nach erneuter Freigabe kopiert; alle 31 Dateien sind per SHA-256 geprüft. René bestätigt den zuvor fehlgeschlagenen Fall danach mit „funktioniert jetzt“. Die Rücknahme des vorherigen Fehlers ist ebenfalls bestätigt. Die nachfolgenden Bilder zeigen den historischen Fehlerfall; ein neuer Ergebnis-Screenshot zur letzten Korrektur liegt noch nicht vor.
 
 ## Dokumentierter Fehlerfall: fehlende Bohrungen
 
@@ -85,7 +89,7 @@ Der zusätzliche Screenshot zeigt Aufsätze auf unterschiedlich orientierten Fl�
 
 ![Fehlernachweis: zwei geschlossene Aufsatzstirnflächen neben Aufsätzen mit sichtbaren Bohrungsöffnungen](../images/07-fehler-fehlende-bohrungen-schraege-flaeche.png)
 
-Dieses Bild ergänzt den gemeldeten Fehler in M2-04 am Stand vor der aktuellen Kopie. Es ist keine Abnahme der inzwischen kopierten Änderung; deren Fusion-Nachtest steht weiterhin aus.
+Dieses Bild ergänzt den historischen Fehler in M2-04. Der Grundkörper-Durchgang wurde inzwischen erneut angepasst, kopiert und von René im Nachtest bestätigt; das Bild zeigt diesen erfolgreichen Nachtest nicht.
 
 Der anschließend gelieferte Dialog-Screenshot zeigt Version 0.2.0 mit einem gewählten Positionsobjekt, zwei erkannten Positionen und einem gewählten Zielkörper. Einstellungen: zylindrisch, Höhe 8 mm, Außendurchmesser 10 mm, Bohrungsdurchmesser 3,2 mm, Richtung nicht umgekehrt, **Durchgang durch Aufsatz und Grundkörper**, **Mit Quellskizze verknüpfen**. Der Status meldet zwei eindeutige Positionen; „Erstellen“ ist verfügbar. Der noch offene Dialog zeigt weder das Ergebnis dieses Aufrufs noch den vollständigen Bohrungsverlauf.
 

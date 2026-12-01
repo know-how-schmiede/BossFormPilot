@@ -177,8 +177,10 @@ class CommandLifecycleTests(unittest.TestCase):
             'positions': SimpleNamespace(selectionCount=1, selection=lambda _: SimpleNamespace(entity='point')),
             'target_body': SimpleNamespace(selectionCount=0),
         }
-        for name, value in [('height', 0.8), ('top_diameter', 1), ('bore_diameter', 0.32), ('depth', 0.6)]:
+        for name, value in [('height', 0.8), ('top_diameter', 1), ('bore_diameter', 0.32), ('depth', 0.6),
+                            ('insert_diameter', 0.5), ('insert_depth', 0.4)]:
             fields[name] = SimpleNamespace(value=value, isValidExpression=True, name=name)
+        fields['insert_help'] = SimpleNamespace(isVisible=False)
         inputs = Mock()
         inputs.itemById.side_effect = fields.get
         return inputs, fields
@@ -206,6 +208,44 @@ class CommandLifecycleTests(unittest.TestCase):
         parameters = self.entry._parameters(inputs)
         parameters.validate()
         self.assertEqual(parameters.cut_depth_mm, 8)
+
+    def test_insert_reads_four_independent_dimensions_in_mm(self):
+        inputs, fields = self.request_inputs()
+        fields['bore_mode'].selectedItem.index = 3
+        fields['insert_diameter'].value = 0.48
+        fields['insert_depth'].value = 0.35
+        p = self.entry._parameters(inputs)
+        p.validate()
+        self.assertEqual(p.bore_diameter_mm, 3.2)
+        self.assertEqual(p.depth_mm, 6)
+        self.assertEqual(p.insert_diameter_mm, 4.8)
+        self.assertEqual(p.insert_depth_mm, 3.5)
+
+    def test_hidden_invalid_insert_expressions_do_not_block_other_modes(self):
+        inputs, fields = self.request_inputs()
+        fields['insert_diameter'].isValidExpression = False
+        fields['insert_depth'].isValidExpression = False
+        for mode in (0, 1, 2):
+            fields['bore_mode'].selectedItem.index = mode
+            self.entry._parameters(inputs).validate(has_target=True)
+        fields['bore_mode'].selectedItem.index = 3
+        with self.assertRaisesRegex(ValueError, 'insert_diameter'):
+            self.entry._parameters(inputs)
+
+    def test_insert_fields_follow_mode_and_keep_values_when_switching(self):
+        inputs, fields = self.request_inputs()
+        fields['base_diameter'] = SimpleNamespace(formattedText='')
+        with patch.object(self.entry, '_update_status'):
+            for mode in (3, 0, 1, 2, 3):
+                fields['bore_mode'].selectedItem.index = mode
+                self.entry.command_input_changed(SimpleNamespace(
+                    input=SimpleNamespace(id='bore_mode'), inputs=inputs
+                ))
+                for input_id in ('insert_diameter', 'insert_depth', 'insert_help'):
+                    self.assertEqual(fields[input_id].isVisible, mode == 3)
+                self.assertEqual(fields['depth'].isVisible, mode in (0, 3))
+                self.assertEqual(fields['insert_diameter'].value, 0.5)
+                self.assertEqual(fields['insert_depth'].value, 0.4)
 
     def test_cut_into_base_is_rejected_without_target_before_geometry(self):
         inputs, fields = self.request_inputs()

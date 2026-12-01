@@ -139,10 +139,19 @@ def _check_feature(feature):
 def _extrude(component, sketch, operation, direction, name, depth_mm=None, taper=0, participants=None):
     extrudes = component.features.extrudeFeatures
     definition = extrudes.createInput(sketch.profiles.item(0), operation)
-    extent = (
-        adsk.fusion.ThroughAllExtentDefinition.create() if depth_mm is None
-        else adsk.fusion.DistanceExtentDefinition.create(adsk.core.ValueInput.createByReal(model.mm_to_cm(depth_mm)))
-    )
+    if depth_mm is None:
+        if participants is None or len(participants) != 1:
+            raise ValueError('Der Grundkörper-Durchgang benötigt genau einen verbundenen Schnittkörper.')
+        # Parametrisch bis zur fernen Seite des gewählten Körpers schneiden.
+        # Die nahe Seite ist die Aufsatzoberseite und wäre keine Durchbohrung.
+        extent = adsk.fusion.ToEntityExtentDefinition.create(participants[0], False)
+        if extent is None:
+            raise ValueError('Die Rückseite des verbundenen Körpers konnte nicht als Bohrungsende gesetzt werden.')
+        extent.isMinimumSolution = False
+    else:
+        extent = adsk.fusion.DistanceExtentDefinition.create(
+            adsk.core.ValueInput.createByReal(model.mm_to_cm(depth_mm))
+        )
     if not definition.setOneSideExtent(extent, direction, adsk.core.ValueInput.createByReal(taper)):
         raise ValueError('Die Extrusionsrichtung oder -länge konnte nicht gesetzt werden.')
     if participants is not None:
@@ -213,12 +222,13 @@ def create_bosses(selection, parameters, link_positions):
         try:
             if feature.endFaces is None or feature.endFaces.count != 1:
                 raise ValueError('Die Oberseite des Aufsatzes konnte nicht eindeutig bestimmt werden.')
-            bore = _circle_sketch(
-                component, feature.endFaces.item(0), point, parameters.bore_diameter_mm,
-                f'BossFormPilot {index} – Bohrprofil', link_positions
-            )
-            direction = _direction(source, bore, parameters.reverse, inward=True)
-            bores.append((index, bore, direction, body))
+            for step in parameters.bore_steps:
+                bore = _circle_sketch(
+                    component, feature.endFaces.item(0), point, step.diameter_mm,
+                    f'BossFormPilot {index} – {step.label} – Profil', link_positions
+                )
+                direction = _direction(source, bore, parameters.reverse, inward=True)
+                bores.append((index, bore, direction, body, step))
         except Exception as error:
             raise ValueError(f'Position {index}: {error}') from error
 
@@ -228,23 +238,30 @@ def create_bosses(selection, parameters, link_positions):
         # keine zuvor getrennt geschnittenen Bohrungen wieder auffüllen.
         target = _join_bases(component, target, bases)
 
-    for index, bore, direction, body in bores:
+    for index, bore, direction, body, step in bores:
         try:
             participant = target if through_all else body
             volume_before = participant.volume if through_all else None
             cut = _extrude(
                 component, bore, operations.CutFeatureOperation,
                 direction,
-                f'BossFormPilot {index} – Bohrung',
-                None if through_all else parameters.cut_depth_mm,
+                f'BossFormPilot {index} – {step.label}',
+                step.depth_mm,
                 participants=[participant]
             )
             if through_all:
                 if cut.bodies.count != 1:
                     raise ValueError('Die Durchgangsbohrung hat keinen einzelnen Ergebniskörper erzeugt.')
                 target = cut.bodies.item(0)
-                if not 0 < target.volume < volume_before:
-                    raise ValueError('Die Durchgangsbohrung hat kein Material aus dem verbundenen Körper entfernt.')
+                volume_after = target.volume
+                if not 0 < volume_after < volume_before:
+                    detail = cut.errorOrWarningMessage
+                    raise ValueError(
+                        'Die Durchgangsbohrung hat kein Material aus dem verbundenen Körper entfernt. '
+                        f'Volumen vorher: {volume_before * 1000:.12g} mm³; '
+                        f'nachher: {volume_after * 1000:.12g} mm³. '
+                        f'Fusion-Hinweis: {detail or "Kein zusätzlicher Hinweis."}'
+                    )
         except Exception as error:
             raise ValueError(f'Position {index}: {error}') from error
 

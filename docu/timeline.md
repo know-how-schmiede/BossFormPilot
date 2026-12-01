@@ -423,3 +423,91 @@ Die Einträge dokumentieren Änderungen je geplantem Commit. Historische Version
 - README, Roadmap, Bildanleitung und Prüfplan auf „kopiert, Fusion-Nachtest offen“ aktualisiert. Der Plugin-Code bleibt seit den 46 bestandenen Python-Tests unverändert; kein erneuter Testlauf allein wegen der Kopie erforderlich.
 - **Offen nach erneutem Start des Add-ins:** Menü unter Volumenkörper → Erstellen, türkisfarbenes Icon und Version 0.2.0 in der Titelzeile prüfen. Den gemeldeten Linienfall mit Grundkörper-Durchgang an beiden Endpunkten einschließlich Plattenunterseite/Schnittanalyse nachtesten. Erstellung ohne Zielkörper mit Sackloch, Aufsatz-Durchgang und Einschmelzsitz sowie fehlendes Pflichtziel beim Grundkörper-Durchgang prüfen. Nachbarkörper, Fehler-Rücknahme und Rückgängig bleiben Teil der weiteren M2-Abnahme.
 - Für diese Nachtests gilt die gerade freigegeben ausgeführte und verifizierte Kopie desselben unveränderten Plugin-Stands; keine erneute Kopierfrage erforderlich. Eine Laufzeitabnahme wird durch den Dateivergleich nicht behauptet.
+
+## 2026-12-01 – Durchgang bis zur fernen Körperseite und genauere Diagnose
+
+- **Version:** `0.2.0` unverändert; M2 weiterhin offen.
+- **Commit-Titel:** `Grundkörper-Durchgang bis zur fernen Körperseite definieren`
+- **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
+- **Rückmeldung:** Der zuletzt freigegeben kopierte Stand scheitert an Position 1 mit „Die Durchgangsbohrung hat kein Material aus dem verbundenen Körper entfernt.“ Der Traceback erreicht die Materialabtragsprüfung nach dem Schnitt. Die vorherige Umstellung auf Verbinden vor dem Bohren hat den Fehler damit noch nicht behoben.
+- Auf Nachfrage bestätigt René die vollständige Wiederherstellung des Modellzustands nach diesem Fehler. Diesen konkreten Rücknahmefall unter M2-06 als bestanden erfasst; andere Fehlerfälle und Rückgängig bleiben offen.
+- Die vorangestellte Erfolgsmeldung „1 Aufsatz/Aufsätze erstellt“ ist keinem bestimmten Modus zugeordnet; daraus keine Abnahme der Erstellung ohne Ziel oder des Grundkörper-Durchgangs abgeleitet.
+- **Weitere Anpassung:** Statt `ThroughAllExtentDefinition` wird `ToEntityExtentDefinition` mit ausschließlich dem verbundenen Schnittkörper und `isMinimumSolution = False` verwendet. Nach der [Autodesk-Referenz](https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_ToEntityExtentDefinition.htm) bedeutet dies bei einem Körper die ferne statt der nahen Seite. Die API-Definition der lokalen Fusion-Installation bestätigt diese Eigenschaft. Die gewählte Extrusionsrichtung bleibt erhalten; keine feste Ersatzlänge oder automatische zweite Schnittausführung eingeführt.
+- Genau einen Schnittteilnehmer voraussetzen; der nächste Schnitt verwendet weiterhin den aktuellen Ergebniskörper. Sackloch, Aufsatz-Durchgang und Einschmelzsitz behalten ihre bisherige Längenausdehnung.
+- Die Materialabtragsprüfung bleibt bestehen. Ihre Meldung enthält jetzt Vorher-/Nachher-Volumen in mm³ und `errorOrWarningMessage` des Schnittfeatures. Der vorliegende Traceback enthält diese Werte noch nicht; ein nativer Durch-alles-Fehler oder ein falscher Körper-/Volumenstand ist dadurch bisher nicht abschließend unterschieden. Die weitere Anpassung ist deshalb keine bestätigte Ursachenbehebung.
+- **48 Python-Tests bestanden:** 12 Berechnungstests, 21 Auswahl-/Orchestrierungstests und 15 UI-/Transaktionstests. Neue Tests prüfen den tatsächlich übergebenen Ausdehnungstyp, den gewählten Körper und die maximale Lösung in beiden Richtungen sowie die Ablehnung fehlender/mehrfacher Schnittteilnehmer. Die Diagnosewerte werden im bestehenden Materialabtrags-Fehlerfall geprüft. API-Doubles ersetzen keine Fusion-Kernelprüfung.
+- README, Roadmap, Projektarbeitsanleitung, Bildanleitung und manuellen Prüfplan auf „weitere Anpassung im Repository, neue Kopie/Nachtest offen“ aktualisiert.
+- **Keine neue Kopie ausgeführt.** Vor dem nächsten Fusion-Test die konkrete Kopie mit Quelle, Ziel und Version erneut ausdrücklich freigeben lassen. Anschließend den fehlgeschlagenen Fall, vollständigen Durchgang an der Plattenunterseite/Schnittanalyse, Linienendpunkte, Nachbarkörper und Richtungswechsel nachprüfen. Die bisherige Freigabe galt nur für den vorherigen Lauf.
+
+## 2026-12-01 – Ausdehnung bis zur fernen Körperseite nach Fusion kopiert
+
+- **Version:** `0.2.0` unverändert; M2 – Grundgeometrie.
+- **Commit-Titel:** `Fusion-Kopie der Ausdehnung bis zur Körperrückseite dokumentieren`
+- **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
+- **Freigabe:** René genehmigt diesen konkreten Lauf mit „du kannst kopieren“. Quelle, Ziel und Version vor dem Lauf angezeigt; das Stoppen des Add-ins angewiesen, aber nicht separat als erfolgt bestätigt.
+- **Quelle:** `C:\Data\GitHub\BossFormPilot\fusion_addin\BossFormPilot`.
+- **Ziel:** `C:\Users\Rene\AppData\Roaming\Autodesk\Autodesk Fusion 360\API\AddIns\BossFormPilot`.
+- Kopierskript mit der für diesen Lauf freigegebenen Antwort `JA` ausgeführt: 31 Dateien erfolgreich kopiert. Enthalten sind die Ausdehnung bis zur fernen Körperseite und die genaue Vorher-/Nachher-Volumendiagnose.
+- **Prüfung:** Alle 31 Zieldateien stimmen per SHA-256 mit der Quelle überein; das Zielmanifest enthält `0.2.0`. Der Plugin-Code bleibt seit den 48 bestandenen Python-Tests unverändert.
+- README, Roadmap, Projektarbeitsanleitung, Bildanleitung und manuellen Prüfplan auf „kopiert, Fusion-Nachtest offen“ aktualisiert. Keine erneute Kopierfrage für den Nachtest dieses unveränderten Plugin-Stands erforderlich.
+- **Offen:** Add-in erneut starten, Menüort, Icon und Titelversion prüfen. Den zuvor fehlgeschlagenen Grundkörper-Durchgang einschließlich beider Linienendpunkte und Plattenunterseite/Schnittanalyse nachtesten. Bei erneutem Fehler die erweiterte Meldung mit Volumenwerten und Fusion-Hinweis erfassen; Nachbarkörper und vollständige Rücknahme prüfen. Erstellung ohne Zielkörper und weitere M2-Prüfungen bleiben offen.
+
+## 2026-12-01 – Grundkörper-Durchgang im Nachtest bestätigt
+
+- **Version:** `0.2.0` unverändert; M2 – Grundgeometrie.
+- **Commit-Titel:** `Erfolgreichen Fusion-Nachtest des Grundkörper-Durchgangs dokumentieren`
+- **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
+- **Rückmeldung:** René meldet nach der zuletzt freigegebenen Kopie „funktioniert jetzt“. Den zuvor fehlgeschlagenen Grundkörper-Durchgang mit der Ausdehnung bis zur fernen Körperseite als bestanden dokumentiert. Die vorausgehende Testaufforderung bezog sich auf den bisherigen Fall mit Linienauswahl und Kontrolle des Durchgangs; keine pauschale Abnahme aller M2-Varianten abgeleitet.
+- Die vollständige Rücknahme des vorherigen Fehlers war bereits separat bestätigt. Erstellung ohne Zielkörper, Nachbarkörperbegrenzung, Einschmelzsitz-Maße, Skizzenbindung, Rückgängig und weitere offene Teilprüfungen bleiben erhalten. M2-04 ist teilweise bestanden; M2 bleibt offen.
+- README, Roadmap, Projektarbeitsanleitung, Bildanleitung und manuellen Prüfplan aktualisiert. Fehler-Screenshots bleiben als historische Nachweise gekennzeichnet; kein neuer Ergebnis-Screenshot erfunden.
+- Nur Dokumentation geändert, Plugin-Code und Version unverändert. Keine erneute Kopie und keine Wiederholung der unveränderten 48 Python-Tests erforderlich; Versionsabgleich und Diff-Formatprüfung durchgeführt.
+- **Nächster Test:** Mit demselben gerade freigegeben kopierten und verifizierten Stand ohne Zielkörper Sackloch, Aufsatz-Durchgang und Einschmelzsitz prüfen, auch nach Entfernen eines zuvor gewählten Zielkörpers. Dafür ist keine erneute Kopierfrage erforderlich.
+
+## 2026-12-01 – Grundkörper-Durchgang auch mit konischen Aufsätzen bestätigt
+
+- **Version:** `0.2.0` unverändert; M2 – Grundgeometrie.
+- **Commit-Titel:** `Grundkörper-Durchgang mit konischen Aufsätzen als geprüft dokumentieren`
+- **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
+- René ergänzt zum erfolgreichen Grundkörper-Durchgang „mit Konisch auch“. Die konische Aufsatzform für diesen Nachtest ebenfalls als bestanden erfasst; M2-04 bleibt wegen weiterer offener Varianten teilweise bestanden.
+- Prüfplan, Roadmap und README ergänzt. Keine Abnahme sämtlicher Winkel/Referenzmaße oder der Erstellung ohne Zielkörper aus dieser Rückmeldung abgeleitet.
+- Nur Dokumentation geändert. Version und installierter Plugin-Stand unverändert; keine Kopie oder Wiederholung der unveränderten Python-Tests erforderlich. Versionsabgleich und Diff-Formatprüfung durchgeführt.
+
+## 2026-12-01 – Projektversion auf Nutzervorgabe auf 0.2.1 gesetzt
+
+- **Version:** `0.2.1`, ausdrücklich von René mit „setze die Version auf 0.2.1“ vorgegeben.
+- **Meilenstein:** Weiterhin M2 – Grundgeometrie; kein Meilensteinwechsel und keine neue Funktionsänderung.
+- **Commit-Titel:** `Projektversion auf 0.2.1 setzen`
+- **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
+- Zentrale Konstante in `fusion_addin/BossFormPilot/version.py` und Manifest auf `0.2.1` gesetzt. `config.py` und Dialogtitel verwenden weiterhin die importierte zentrale Version; kein zusätzliches Versionsfeld angelegt.
+- Aktuelle Versionsangaben in README, Roadmap, Projektarbeitsanleitung, Bildanleitung und Prüfplan abgeglichen. Die Bilder, historischen Timeline-Einträge und manuellen Abnahmen behalten den tatsächlich dokumentierten Stand `0.2.0`.
+- **Prüfungen:** Versionsabgleich aller fünf aktuellen Dokumente und des Manifests erfolgreich; alle 48 vorhandenen Python-Tests einschließlich dynamischem Dialogtitel bestanden. Diff-Formatprüfung durchgeführt.
+- **Installation:** Keine Kopie ausgeführt; installiert bleibt `0.2.0`. Vor Übernahme von `0.2.1` die neue konkrete Kopie ausdrücklich freigeben lassen. Anschließend die Titelanzeige „BossFormPilot – Version 0.2.1“ in Fusion prüfen; diese Laufzeitabnahme bleibt offen.
+
+## 2026-12-01 – Einschmelzsitz und tieferen Schraubenfreiraum trennen
+
+- **Version:** `0.2.1` unverändert, zuletzt ausdrücklich von René vorgegeben.
+- **Meilenstein:** M2 – Grundgeometrie; Vorbereitung der Parameter für M4 – Vorlagenbibliothek.
+- **Commit-Titel:** `Einschmelzsitz um getrennte Sitzmaße und tieferen Schraubenfreiraum erweitern`
+- **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
+- **Anforderung:** Bei Einschmelzgewindeeinsätzen soll eine längere Schraube unter dem Einsatz Platz haben. Zusätzlich zur Schraubenbohrung separate Angaben für Einschmelzdurchmesser und Einschmelztiefe; später aus einer Vorlage laden können.
+- **Dialog:** Vorhandene Felder eindeutig als Bohrungsdurchmesser und Bohrungstiefe ab Oberseite benannt. Im Einschmelzmodus zusätzlich Einschmelzdurchmesser und Einschmelztiefe ab Oberseite sowie Hinweis auf Tiefenbezug und spätere Vorlagen einblenden. Beim Moduswechsel Werte behalten; ausgeblendete Sitzfelder werden für andere Modi nicht eingelesen.
+- **Maßbezug und Prüfung:** Beide Tiefen ab Aufsatzoberseite. Bohrungsdurchmesser kleiner als Einschmelzdurchmesser kleiner als oberer Außendurchmesser; positive Einschmelztiefe kleiner als Gesamtbohrungstiefe kleiner als Aufsatzhöhe. Dies lässt Schraubenfreiraum unter dem Sitz und Boden im Aufsatz. Kein zusätzlicher Grundkörper-Durchgang im Einschmelzmodus.
+- **Geometrie:** Gemeinsames Parametermodell liefert für den Einschmelzmodus zwei Schnittstufen: zuerst größerer kurzer Sitz, danach kleinere tiefere Schraubenbohrung. Alle Profile vor Schnitten anlegen; beide Schnitte ausschließlich am jeweiligen Aufsatz vor optionalem Verbinden ausführen. Andere Bohrungsmodi verwenden weiterhin eine Stufe; der bestätigte Grundkörper-Durchgang behält die Ausdehnung bis zur fernen Körperseite.
+- **Beispielwerte:** Höhe 8 mm, Sitz Ø 5 × 4 mm, Bohrung Ø 3,2 × 6 mm: 2 mm Schraubenfreiraum unter dem Sitz und 2 mm Boden. Als anpassbare Beispiele gekennzeichnet, keine Maße für einen bestimmten Einsatz vorausgesetzt.
+- **Vorlagenvorbereitung:** Eigenständige Millimeter-Parameter `bore_diameter_mm`, `depth_mm`, `insert_diameter_mm`, `insert_depth_mm`. M4-Vorgaben und Prüffall für unabhängiges Speichern/Laden aller vier Werte ergänzt. Die tatsächliche Vorlagenbibliothek bleibt geplant; keine fertige Ladefunktion behauptet.
+- **56 Python-Tests bestanden:** 16 Berechnung-/Validierungstests, 22 Auswahl-/Orchestrierungstests, 18 UI-/Transaktionstests. Neue Tests prüfen Stufenmaße/Freiraum/Boden, Grenzen und nicht endliche Werte, ausgeblendete Maße, Umrechnung und Moduswechsel, Parameter-JSON-Rundlauf sowie die zwei Schnitte an Linienendpunkten für beide Formen und Richtungen mit/ohne Ziel. API-Doubles ersetzen keinen Fusion-Kernel-Nachtest.
+- README, Projektarbeitsanleitung, Roadmap, Bildanleitung und manuellen Prüfplan ergänzt. Bestehende Screenshots weiterhin als Stand `0.2.0` gekennzeichnet; neue Felder darin nicht dargestellt.
+- **Keine Kopie ausgeführt:** Vor dem Fusion-Nachtest konkrete neue Übernahme von `0.2.1` freigeben lassen. Installation weiterhin `0.2.0`; Titelanzeige, zweistufige Geometrie und Referenzmaße der Erweiterung noch nicht in Fusion abgenommen.
+
+## 2026-12-01 – Version 0.2.1 mit erweitertem Einschmelzsitz kopiert
+
+- **Version:** `0.2.1`; M2 – Grundgeometrie.
+- **Commit-Titel:** `Geprüfte Fusion-Kopie des erweiterten Einschmelzsitzes dokumentieren`
+- **Commit-Status:** Geplant; noch kein Commit erstellt und kein Push ausgeführt.
+- **Freigabe:** René genehmigt diesen konkreten Lauf mit „ja kopieren“. Quelle, Ziel und Version vor dem Lauf angezeigt. Das Stoppen des Add-ins wurde angewiesen; eine separate Bestätigung dazu liegt nicht vor.
+- **Quelle:** `C:\Data\GitHub\BossFormPilot\fusion_addin\BossFormPilot`.
+- **Ziel:** `C:\Users\Rene\AppData\Roaming\Autodesk\Autodesk Fusion 360\API\AddIns\BossFormPilot`.
+- Kopierskript mit der für diesen Lauf freigegebenen Antwort `JA` ausgeführt: 31 Dateien erfolgreich kopiert. Enthalten sind Version `0.2.1`, getrennte Einschmelzmaße und die zweistufige Geometrie mit tieferem Schraubenfreiraum.
+- **Prüfung:** Alle 31 Zieldateien stimmen per SHA-256 mit der Quelle überein; das installierte Manifest enthält `0.2.1`. Plugin-Code seit den 56 bestandenen Python-Tests unverändert; kein erneuter Testlauf allein wegen der Kopie erforderlich.
+- README, Roadmap, Bildanleitung und manuellen Prüfplan auf „kopiert, Fusion-Nachtest offen“ aktualisiert. Für die folgenden Tests dieses unveränderten Plugin-Stands ist keine erneute Kopierfrage nötig.
+- **Offen nach erneutem Start:** Menüort und türkisfarbenes Icon, Titel „BossFormPilot – Version 0.2.1“, zusätzliche Sitzfelder nur im Einschmelzmodus und M2-05 prüfen. Referenz: Höhe 8 mm, Sitz Ø 5 × 4 mm, Schraubenbohrung Ø 3,2 × 6 mm ab Oberseite; erwartet 2 mm Schraubenfreiraum unter dem Sitz und 2 mm Boden. Zylindrisch/konisch, mit/ohne Ziel, Linienendpunkte, Moduswechsel und ungültige Maße bleiben manuell nachzutesten. Die Bibliothek zum Speichern/Laden folgt in M4.

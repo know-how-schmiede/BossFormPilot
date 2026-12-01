@@ -108,9 +108,22 @@ def command_created(args: adsk.core.CommandCreatedEventArgs):
     dropdown('shape', 'Aufsatzform', ('Zylindrisch', 'Konisch'))
     for input_id, label, default in (
         ('height', 'Höhe', '8 mm'), ('top_diameter', 'Oberer Außendurchmesser', '10 mm'),
-        ('bore_diameter', 'Bohrungs-/Sitzdurchmesser', '3.2 mm'), ('depth', 'Bohrungs-/Sitztiefe', '6 mm'),
+        ('bore_diameter', 'Bohrungsdurchmesser', '3.2 mm'), ('depth', 'Bohrungstiefe ab Oberseite', '6 mm'),
     ):
         create_inputs.addValueInput(input_id, label, 'mm', adsk.core.ValueInput.createByString(default))
+    for input_id, label, default in (
+        ('insert_diameter', 'Einschmelzdurchmesser', '5 mm'),
+        ('insert_depth', 'Einschmelztiefe ab Oberseite', '4 mm'),
+    ):
+        control = create_inputs.addValueInput(input_id, label, 'mm', adsk.core.ValueInput.createByString(default))
+        control.isVisible = False
+    insert_help = create_inputs.addTextBoxCommandInput(
+        'insert_help', '',
+        'Die kleinere Bohrung reicht tiefer als der Einschmelzsitz und bietet Schraubenfreiraum. '
+        'Beide Tiefen gelten ab der Aufsatzoberseite. Beispielwerte an den Einsatz anpassen; '
+        'Vorlagen zum Speichern und Laden folgen in M4.', 3, True
+    )
+    insert_help.isVisible = False
     angle = dropdown('angle', 'Flankenwinkel zur Achse', tuple(f'{a}°' for a in model.CONE_ANGLES), selected=1)
     angle.isVisible = False
     create_inputs.addBoolValueInput('reverse', 'Richtung umkehren', True, '', False)
@@ -161,6 +174,8 @@ def _parameters(inputs):
         bore_mode=mode, bore_diameter_mm=length('bore_diameter'),
         depth_mm=length('depth') if mode in ('blind', 'insert') else 0,
         reverse=inputs.itemById('reverse').value,
+        insert_diameter_mm=length('insert_diameter') if mode == 'insert' else 0,
+        insert_depth_mm=length('insert_depth') if mode == 'insert' else 0,
     )
 
 
@@ -214,11 +229,14 @@ def command_pre_select(args: adsk.core.SelectionEventArgs):
 
 
 def command_input_changed(args: adsk.core.InputChangedEventArgs):
-    if args.input.id in ('status', 'base_diameter'):
+    if args.input.id in ('status', 'base_diameter', 'insert_help'):
         return
     inputs = _creation_inputs(args.inputs)
     inputs.itemById('angle').isVisible = inputs.itemById('shape').selectedItem.index == 1
     inputs.itemById('depth').isVisible = inputs.itemById('bore_mode').selectedItem.index in (0, 3)
+    is_insert = inputs.itemById('bore_mode').selectedItem.index == 3
+    for input_id in ('insert_diameter', 'insert_depth', 'insert_help'):
+        inputs.itemById(input_id).isVisible = is_insert
     try:
         parameters = _parameters(inputs)
         diameter = f'{parameters.base_diameter_mm:.3f}'.replace('.', ',')

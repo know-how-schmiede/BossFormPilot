@@ -18,6 +18,13 @@ def cm_to_mm(value):
 
 
 @dataclass(frozen=True)
+class BoreStep:
+    diameter_mm: float
+    depth_mm: float | None
+    label: str
+
+
+@dataclass(frozen=True)
 class BossParameters:
     shape: str = 'cylinder'
     height_mm: float = 8.0
@@ -27,6 +34,8 @@ class BossParameters:
     bore_diameter_mm: float = 3.2
     depth_mm: float = 6.0
     reverse: bool = False
+    insert_diameter_mm: float = 5.0
+    insert_depth_mm: float = 4.0
 
     @property
     def base_diameter_mm(self):
@@ -41,6 +50,20 @@ class BossParameters:
     @property
     def cut_depth_mm(self):
         return self.height_mm if self.bore_mode == 'through_boss' else self.depth_mm
+
+    @property
+    def bore_steps(self):
+        """Alle Tiefen ab Aufsatzoberseite; Sitz und Schraubenfreiraum getrennt."""
+        if self.bore_mode == 'insert':
+            return (
+                BoreStep(self.insert_diameter_mm, self.insert_depth_mm, 'Einschmelzsitz'),
+                BoreStep(self.bore_diameter_mm, self.depth_mm, 'Schraubenfreiraum'),
+            )
+        return (BoreStep(
+            self.bore_diameter_mm,
+            None if self.bore_mode == 'through_all' else self.cut_depth_mm,
+            'Bohrung',
+        ),)
 
     def validate(self, has_target=False):
         if self.shape not in SHAPES or self.bore_mode not in BORE_MODES:
@@ -57,7 +80,20 @@ class BossParameters:
             raise ValueError('Die Bohrung muss kleiner als der obere Außendurchmesser sein.')
         if self.bore_mode in ('blind', 'insert'):
             if not math.isfinite(self.depth_mm) or not 0 < self.depth_mm < self.height_mm:
-                raise ValueError('Die Bohrungs-/Sitztiefe muss größer als null und kleiner als die Aufsatzhöhe sein.')
+                raise ValueError('Die Bohrungstiefe muss größer als null und kleiner als die Aufsatzhöhe sein.')
+        if self.bore_mode == 'insert':
+            if not math.isfinite(self.insert_diameter_mm) or not (
+                self.bore_diameter_mm < self.insert_diameter_mm < self.top_diameter_mm
+            ):
+                raise ValueError(
+                    'Der Einschmelzdurchmesser muss größer als der Bohrungsdurchmesser '
+                    'und kleiner als der obere Außendurchmesser sein.'
+                )
+            if not math.isfinite(self.insert_depth_mm) or not 0 < self.insert_depth_mm < self.depth_mm:
+                raise ValueError(
+                    'Die Einschmelztiefe muss größer als null und kleiner als die Bohrungstiefe sein. '
+                    'Beide Tiefen werden ab der Aufsatzoberseite gemessen.'
+                )
         if self.bore_mode == 'through_all' and not has_target:
             raise ValueError('Durchgang durch Aufsatz und Grundkörper erfordert einen Zielkörper.')
         if not math.isfinite(self.base_diameter_mm):

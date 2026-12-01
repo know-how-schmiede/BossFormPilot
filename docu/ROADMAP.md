@@ -1,8 +1,8 @@
 # BossFormPilot – Roadmap
 
-Projektversion: `0.2.0`
+Projektversion: `0.2.1`
 
-Stand: 2026-12-01. Aktueller Meilenstein: **M2 – Grundgeometrie**, Version `0.2.0` unverändert. Einzel-/Mehrpunkterstellung, Linien mit beiden Endpunkten, Tiefenprüfung und konische Aufsätze sind bestätigt; M2-02 ist bestanden. Gemeldet sind die Sperre ohne Zielkörper und fehlende Bohrungen beim Grundkörper-Durchgang mit Linienauswahl. Dialogvalidierung und Bohrungsablauf wurden angepasst; 46 Python-Tests bestehen. Beide Anpassungen sind nach ausdrücklicher Freigabe nach Fusion kopiert und anhand aller 31 Dateien per SHA-256 geprüft. Der Fusion-Nachtest steht aus.
+Stand: 2026-12-01. Aktueller Meilenstein: **M2 – Grundgeometrie**, Projektversion auf Nutzervorgabe `0.2.1`. Einzel-/Mehrpunkterstellung, Linien mit beiden Endpunkten, Tiefenprüfung, konische Aufsätze und der korrigierte Grundkörper-Durchgang sind im Stand `0.2.0` bestätigt; M2-02 ist bestanden. Version `0.2.1` mit erweitertem Einschmelzsitz ist nach ausdrücklicher Freigabe kopiert; alle 31 Dateien sind per SHA-256 geprüft. 56 Python-Tests bestehen. Sitzgeometrie und Titelanzeige in Fusion, Erstellung ohne Zielkörper sowie weitere M2-Prüfungen bleiben offen.
 
 Die Funktionsvorgaben stehen in der [Projektarbeitsanleitung](BossFormPilot_CODEX_Arbeitsanleitung.md). Abnahmen werden im [Prüfplan](../tests/MANUELLE_TESTS.md) und Änderungen in der [Timeline](timeline.md) festgehalten. Ein Meilenstein ist erst abgeschlossen, wenn seine Kriterien nachweislich erfüllt sind.
 
@@ -10,6 +10,7 @@ Die Funktionsvorgaben stehen in der [Projektarbeitsanleitung](BossFormPilot_CODE
 
 - Für den Beginn von M1 hat René Version `0.1.0` bestätigt. Für die Ergänzung des Kopierskripts innerhalb von M1 hat er anschließend Version `0.1.1` vorgegeben.
 - Für M2 hat René den Vorschlag `0.2.0` ausdrücklich bestätigt.
+- Innerhalb von M2 hat René anschließend ausdrücklich Version `0.2.1` vorgegeben. Diese ersetzt die aktuelle Projektversion; bisherige Fusion-Abnahmen und Screenshots bleiben dem tatsächlich getesteten Stand `0.2.0` zugeordnet.
 - Zu Beginn jedes weiteren Meilensteins schlägt Codex eine neue Version mit Begründung vor und übernimmt sie nach Renés Bestätigung.
 - Bei Änderungen innerhalb eines Meilensteins gibt René die Version an. Ohne neue Angabe bleibt die bestätigte Version bestehen; vor einer Versionsänderung wird nachgefragt.
 - Zentrale Quelle ist `fusion_addin/BossFormPilot/version.py`. README, Dokumentation, Plugin und Manifest verwenden diesen Stand; der Installer folgt in M5. Die Plugin-Versionsanzeige muss noch in Fusion geprüft werden.
@@ -43,7 +44,7 @@ Abnahme: Genau ein Toolbar-Eintrag unter „Volumenkörper → Erstellen“ ents
 
 ## M2 – Grundgeometrie
 
-Status: **M2-02 und Linienendpunkte bestätigt; angepasste Dialogfreigabe und Grundkörper-Durchgang kopiert und Dateiübernahme geprüft, Fusion-Nachtest offen.** Version: `0.2.0` unverändert.
+Status: **Grundkörper-Durchgang im bisherigen Teststand 0.2.0 bestätigt; M2-04 teilweise bestanden. Version 0.2.1 mit erweitertem Einschmelzsitz kopiert, Dateiübernahme geprüft; Fusion-Nachtest offen.**
 
 - [x] Einzelne Punkte und Linien aus derselben planaren Skizze auswerten; gemeinsame Endpunkte deduplizieren.
 - [x] Zylindrische und konische Aufsätze sowie Richtungswechsel implementieren.
@@ -51,7 +52,7 @@ Status: **M2-02 und Linienendpunkte bestätigt; angepasste Dialogfreigabe und Gr
 - [x] Eigenständige Körper und Verbindung mit einem optionalen Zielkörper implementieren.
 - [x] Einheitenumrechnung und Maßberechnung zentral halten und ohne Fusion testen.
 - [x] Auswahl und Maße validieren, Fehler mit Positionsangabe melden und bei Fehlern den Abbruch der Fusion-Befehlstransaktion anfordern.
-- [x] 46 Python-Tests einschließlich Regressionstests für Referenzebenen, optionale Zielkörper-/Auswahlvalidierung und Grundkörper-Durchgang an Linienendpunkten ausführen.
+- [x] 56 Python-Tests einschließlich Regressionstests für Referenzebenen, Auswahlvalidierung, Linienendpunkte und Ausdehnung bis zur fernen Körperseite ausführen.
 - [x] Kopie von `0.2.0` ausdrücklich freigeben lassen, ausführen und alle 31 Zieldateien per SHA-256 prüfen.
 - [x] Gemeldeten BRepFace-Fehler der Referenzebenenabfrage im Repository korrigieren; Originalposition der Zeitleiste auch im Fehlerfall wiederherstellen.
 - [x] Korrigierten Stand nach erneuter ausdrücklicher Freigabe kopieren und alle 31 Dateien per SHA-256 prüfen.
@@ -63,8 +64,16 @@ Status: **M2-02 und Linienendpunkte bestätigt; angepasste Dialogfreigabe und Gr
 - [x] Dialogfreigabe bei leerem Zielkörper über eigene Anzahlprüfung und Vorselektion absichern; maximal ein Zielkörper, Pflichtziel nur für Grundkörper-Durchgang.
 - [x] Anpassungen von Dialogfreigabe und Grundkörper-Durchgang nach erneuter ausdrücklicher Zustimmung kopieren; alle 31 Dateien per SHA-256 und Zielmanifest auf Version `0.2.0` prüfen.
 - [ ] Erstellung ohne Zielkörper mit dem gerade kopierten Stand in Fusion nachtesten.
+- [x] Einschmelzsitz um getrennten Sitzdurchmesser/Sitztiefe und eine tiefere, kleinere Schraubenbohrung erweitern; eigene Parameter für spätere Vorlagen vorsehen.
+- [x] Version `0.2.1` einschließlich erweitertem Einschmelzsitz nach konkreter Freigabe kopieren und alle 31 Dateien per SHA-256 sowie die Manifestversion prüfen.
+- [ ] Erweiterung des Einschmelzsitzes im gerade kopierten Stand `0.2.1` in Fusion prüfen: Stufenmaße, Schraubenfreiraum, Boden, Eingabeprüfung, beide Aufsatzformen und Titelanzeige.
 - [x] Fehlende Bohrungen beim Grundkörper-Durchgang mit Linienauswahl dokumentieren; alle Aufsätze vor dem Durchgang verbinden und Materialabtrag je Bohrung prüfen.
-- [ ] Angepassten Grundkörper-Durchgang mit dem gerade kopierten Stand in Fusion prüfen: beide Linienendpunkte, Unterseite/Schnittanalyse und unveränderter Nachbarkörper; Punkt und Rechteck als Vergleich.
+- [x] Nachtest des zuletzt kopierten Durchgangs dokumentieren: Abbruch wegen fehlenden Materialabtrags an Position 1; vollständige Fehler-Rücknahme von René bestätigt.
+- [x] Durchgang im Repository auf parametrisches Ende an der fernen Körperseite umstellen und Fehlermeldung um Volumenwerte und Fusion-Hinweis ergänzen.
+- [x] Weitere Anpassung bis zur fernen Körperseite nach erneuter Freigabe kopieren und alle 31 Dateien per SHA-256 sowie die Manifestversion prüfen.
+- [x] Erfolgreichen Fusion-Nachtest des zuvor fehlgeschlagenen Grundkörper-Durchgangs dokumentieren: René meldet nach letzter Kopie „funktioniert jetzt“.
+- [x] Zusätzlichen Nachtest desselben Grundkörper-Durchgangs mit konischen Aufsätzen von René bestätigt.
+- [ ] Ergänzende Körperbegrenzung mit Nachbarkörper und Vergleichsvarianten im Rahmen von M2-04 abnehmen.
 - [ ] Geometrie, Richtungen, Körperbegrenzung, Skizzenbezug, vollständige Fehler-Rücknahme und Rückgängig in Fusion prüfen.
 
 Abnahme: Punkt, Linie und Rechteck ergeben 1, 2 und 4 Aufsätze. Die Referenzmaße, Bohrungsmodi und Richtungswechsel entsprechen der Projektbeschreibung. Benachbarte Körper bleiben erhalten. Ungültige Eingaben erzeugen keine Geometrie; eine erfolgreiche Erstellung lässt sich als ein Befehl rückgängig machen. Die gewählte Skizzenbindung verhält sich nachvollziehbar bei Verschieben und Löschen der Quellpunkte. Die Fälle M2-01 bis M2-07 sind bestanden.
@@ -86,6 +95,7 @@ Abnahme: Die Vorschau folgt den Eingaben und entspricht der späteren Geometrie.
 Status: **Geplant; Version wird zu Beginn vorgeschlagen.** Voraussetzung: M3 abgenommen.
 
 - [ ] Vorlagen über ein natives Fusion-Namensfenster speichern und im Dialog laden.
+- [ ] Beim Einschmelzsitz Bohrungsdurchmesser, gesamte Bohrungstiefe, Einschmelzdurchmesser und Einschmelztiefe unabhängig in Millimetern speichern und gemeinsam laden; alle Werte validieren.
 - [ ] Leere Namen, Namenskonflikte und Abbruch behandeln.
 - [ ] Umbenennen, Duplizieren, Löschen und ausdrückliches Aktualisieren ermöglichen.
 - [ ] Nutzerbezogene JSON-Datei mit Schema-Version und eindeutigen Einheiten atomar speichern.
