@@ -1,0 +1,3 @@
+# Von Python und Fusion erzeugte Laufzeitdateien.
+__pycache__/
+*.py[cod]
